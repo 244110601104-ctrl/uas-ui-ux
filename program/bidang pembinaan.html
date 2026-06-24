@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Bidang Pembinaan Masyarakat - Desa Banjarsari</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: system-ui, -apple-system, sans-serif;
+			margin: 0;
+		}
+
+		.navbar {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			flex-wrap: wrap;
+		}
+
+		.menu {
+			text-decoration: none;
+			color: #00401E;
+			font-size: 16px;
+			font-weight: 600;
+		}
+
+		.dropdown {
+			position: relative;
+		}
+
+		.dropbtn {
+			background: none;
+			border: none;
+			color: #00401E;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			font-family: inherit;
+			padding: 0;
+		}
+
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			min-width: 250px;
+			background: #fff;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+			border-radius: 8px;
+			overflow: hidden;
+			z-index: 999;
+		}
+
+		.dropdown-content a {
+			display: block;
+			padding: 12px;
+			text-decoration: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		.dropdown-content a:hover,
+		.dropdown-content a.active {
+			background: #f3f4f5;
+		}
+
+		.dropdown-content a.active {
+			font-weight: 700;
+		}
+
+		.dropdown:hover .dropdown-content,
+		.dropdown:focus-within .dropdown-content {
+			display: block;
+		}
+
+		.dropbtn.active-page {
+			color: #D4AF37;
+		}
+	
+/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+	<div class="flex flex-col bg-white">
+
+		<!-- ===== HEADER / NAVBAR ===== -->
+		<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown active" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html" class="active-link">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Program Pembinaan dan Peningkatan Kapasitas Aparatur serta Masyarakat &nbsp;•&nbsp;
+			Mendampingi dan Mengarahkan Menuju Kemandirian Institusi dan Warga  &nbsp;•&nbsp;
+			Pelatihan Vokasi, Peningkatan Skill, dan Bimbingan Teknis Berkala &nbsp;•&nbsp;
+			Mencetak Generasi dan SDM yang Unggul, Kompeten, dan Berdaya Saing Tinggi. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+		<!-- ===== HERO / JUDUL ===== -->
+		<section class="flex flex-col items-center text-center gap-2 px-6 py-14">
+			<h1 class="text-[#00401E] text-3xl md:text-[32px] font-bold">Pilar Pembinaan</h1>
+			<p class="text-[#404941] text-base">Inisiatif strategis untuk kesejahteraan sosial warga.</p>
+		</section>
+
+		<!-- ===== PILAR PEMBINAAN ===== -->
+		<section class="flex flex-col gap-6 px-6 md:px-10 pb-12">
+
+			<!-- Row 1: Pos Kamling + Pemuda + Olahraga -->
+			<div class="flex flex-wrap items-stretch gap-6">
+
+				<div class="flex-[2] min-w-[320px] flex flex-col bg-white rounded-xl border border-solid border-[#BFC9BE] overflow-hidden" style="box-shadow: 0px 1px 2px #0000000D">
+					<div class="flex items-start bg-[url('https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/s05k7vd9_expires_30_days.png')] bg-cover bg-center h-[220px] p-4">
+						<a href="../program/bidang pembinaan masyarakat.html"
+							class="inline-flex items-center bg-[#FFFFFFE3] py-1 px-3 gap-2 rounded-full hover:bg-white">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/9lj2a8zw_expires_30_days.png"
+								class="w-[9px] h-[11px]"
+								alt=""
+							/>
+							<span class="text-[#00401E] text-base">Keamanan</span>
+						</a>
+					</div>
+					<div class="flex flex-col p-8 gap-3">
+						<h3 class="text-[#00401E] text-2xl font-bold">Keamanan Masyarakat (Pos Kamling)</h3>
+						<p class="text-[#404941] text-base">
+							Modernisasi sistem keamanan lingkungan terpadu melalui revitalisasi 12 titik
+							Pos Kamling di seluruh dusun Banjarsari guna menjamin ketenangan istirahat warga.
+						</p>
+						<div class="flex items-center gap-4 pt-2">
+							<div class="flex items-center">
+								<div class="bg-[#E1E3E4] w-8 h-8 rounded-full border-2 border-solid border-white"></div>
+								<div class="bg-[#D9DADB] w-8 h-8 -ml-3 rounded-full border-2 border-solid border-white"></div>
+								<div class="bg-[#BFC9BE] w-8 h-8 -ml-3 rounded-full border-2 border-solid border-white"></div>
+							</div>
+							<span class="text-[#404941] text-sm">64 Relawan Aktif</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="flex-1 min-w-[260px] flex flex-col gap-6">
+					<a href="../program/bidang pembinaan masyarakat.html"
+						class="flex flex-col bg-[#00401E] p-6 rounded-xl gap-3 hover:bg-[#003318] transition-colors">
+						<img
+							src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/tdymnxui_expires_30_days.png"
+							class="w-[30px] h-[15px] object-fill"
+							alt=""
+						/>
+						<span class="text-white text-lg font-bold">Pengembangan Pemuda</span>
+						<span class="text-[#90D6A0] text-sm">
+							Pemberdayaan Karang Taruna melalui pelatihan digital marketing dan kewirausahaan lokal.
+						</span>
+						<span class="flex items-center gap-2 text-white text-base pt-1">
+							Selengkapnya
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/j41uslw3_expires_30_days.png"
+								class="w-4 h-4"
+								alt=""
+							/>
+						</span>
+					</a>
+
+					<div class="flex flex-col bg-[#F3F4F5] p-6 rounded-xl border border-solid border-[#BFC9BE] gap-2">
+						<img
+							src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/ai729ank_expires_30_days.png"
+							class="w-[25px] h-[25px] object-fill"
+							alt=""
+						/>
+						<span class="text-[#00401E] text-lg font-bold">Kegiatan Olahraga</span>
+						<span class="text-[#404941] text-sm">
+							Turnamen rutin antar dusun untuk mempererat tali silaturahmi dan kesehatan fisik.
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Row 2: Keagamaan + Capaian -->
+			<div class="flex flex-wrap items-stretch gap-6">
+				<div class="flex-1 min-w-[260px] flex flex-col bg-white p-6 rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 1px 2px #0000000D">
+					<img
+						src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/677q9qj9_expires_30_days.png"
+						class="w-12 h-12 mb-3 rounded-xl object-fill"
+						alt=""
+					/>
+					<h3 class="text-[#00401E] text-lg font-bold mb-2">Kegiatan Keagamaan</h3>
+					<p class="text-[#404941] text-sm mb-3">
+						Mendukung penyelenggaraan hari besar keagamaan dan pengajian rutin tingkat desa
+						untuk penguatan mental spiritual warga.
+					</p>
+					<div class="bg-[#D4AF37] w-12 h-1 rounded-full mt-auto"></div>
+				</div>
+
+				<div class="flex-[2] min-w-[320px] flex flex-wrap items-center bg-[#E7E8E9] p-8 gap-8 rounded-xl">
+					<div class="flex-1 min-w-[200px] flex flex-col gap-2">
+						<span class="text-[#00401E] text-lg font-bold">Capaian Pembinaan 2023</span>
+						<span class="text-[#404941] text-sm">
+							Transparansi hasil kegiatan pembinaan masyarakat yang telah dilaksanakan sepanjang tahun lalu.
+						</span>
+					</div>
+					<div class="flex flex-1 flex-wrap justify-center gap-8">
+						<div class="flex flex-col items-center">
+							<span class="text-[#00401E] text-[32px] font-bold">95%</span>
+							<span class="text-[#404941] text-base">Partisipasi</span>
+						</div>
+						<div class="flex flex-col items-center">
+							<span class="text-[#00401E] text-[32px] font-bold">24+</span>
+							<span class="text-[#404941] text-base">Kegiatan</span>
+						</div>
+						<div class="flex flex-col items-center">
+							<span class="text-[#00401E] text-[32px] font-bold">0</span>
+							<span class="text-[#404941] text-base">Insiden Keamanan</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== AGENDA TERDEKAT ===== -->
+		<section class="flex flex-col bg-[#00401E] gap-8 px-6 md:px-10 py-14">
+			<h2 class="text-white text-2xl md:text-[32px] font-bold text-center">Agenda Terdekat</h2>
+
+			<div class="flex flex-wrap gap-6">
+				<a href="../kalender.html" class="flex-1 min-w-[260px] flex flex-col bg-[#FFFFFF1A] p-6 gap-1.5 rounded-xl border border-solid border-[#FFFFFF1A] hover:bg-[#FFFFFF26] transition-colors">
+					<span class="text-[#D4AF37] text-base font-bold">15 AGUSTUS 2024</span>
+					<span class="text-white text-lg font-bold">Lomba Olahraga HUT RI</span>
+					<span class="text-[#90D6A0] text-sm">Lapangan Desa Banjarsari • 08:00 WIB</span>
+				</a>
+
+				<a href="../kalender.html" class="flex-1 min-w-[260px] flex flex-col bg-[#FFFFFF1A] p-6 gap-1.5 rounded-xl border border-solid border-[#FFFFFF1A] hover:bg-[#FFFFFF26] transition-colors">
+					<span class="text-[#D4AF37] text-base font-bold">22 AGUSTUS 2024</span>
+					<span class="text-white text-lg font-bold">Pelatihan Karang Taruna</span>
+					<span class="text-[#90D6A0] text-sm">Aula Kantor Desa • 13:00 WIB</span>
+				</a>
+			</div>
+		</section>
+
+		<!-- ===== CTA KONTRIBUSI ===== -->
+		<section class="flex flex-col items-center text-center bg-[#EDEEEF] mx-6 md:mx-10 my-16 py-12 px-6 rounded-3xl">
+			<h2 class="text-[#00401E] text-2xl md:text-[32px] font-bold mb-3">Ingin Berkontribusi?</h2>
+			<p class="text-[#404941] text-base md:text-lg max-w-[660px] mb-6">
+				Jadilah bagian dari perubahan positif di Desa Banjarsari. Kami membuka pintu
+				selebar-lebarnya bagi warga yang ingin menjadi relawan atau penggerak program kemasyarakatan.
+			</p>
+			<a href="../kontak.html"
+				class="inline-block bg-[#00401E] text-white text-base py-3 px-10 rounded-xl hover:bg-[#003318] transition-colors">
+				Hubungi Kami
+			</a>
+		</section>
+
+		<!-- ===== FOOTER ===== -->
+		<footer class="flex flex-col bg-[#00401E]">
+			<div class="flex flex-wrap gap-10 px-6 md:px-10 py-12">
+
+				<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+					<span class="text-[#90D6A0] text-lg font-bold">Desa Banjarsari</span>
+					<p class="text-[#E1E3E4] text-sm max-w-[300px]">
+						Kantor Pemerintah Desa Banjarsari<br/>
+						Kecamatan Gombong, Kabupaten Kebumen<br/>
+						Jawa Tengah, Indonesia
+					</p>
+				</div>
+
+				<div class="flex-1 min-w-[200px] flex flex-col gap-4">
+					<span class="text-[#D4AF37] text-base font-semibold">INFORMASI DESA</span>
+					<div class="flex flex-col gap-2">
+						<a href="../transparansi/transparansi anggaran.html" class="text-[#E1E3E4] text-sm hover:text-white">Transparansi Anggaran</a>
+						<a href="../peta-desa.html" class="text-[#E1E3E4] text-sm hover:text-white">Peta Desa</a>
+						<a href="../layanan hukum/produk hukum.html" class="text-[#E1E3E4] text-sm hover:text-white">Regulasi</a>
+						<a href="../pengaduan.html" class="text-[#E1E3E4] text-sm hover:text-white">Pengaduan Masyarakat</a>
+					</div>
+				</div>
+
+				<div class="flex-1 min-w-[200px] flex flex-col gap-4">
+					<span class="text-[#D4AF37] text-base font-semibold">TAUTAN PENTING</span>
+					<div class="flex flex-col gap-2">
+						<a href="../sitemap.html" class="text-[#E1E3E4] text-sm hover:text-white">Sitemap</a>
+						<a href="../kebijakan-privasi.html" class="text-[#E1E3E4] text-sm hover:text-white">Kebijakan Privasi</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex flex-col items-center py-6 border-t border-white/10">
+				<span class="text-[#E1E3E4] text-sm">© 2024 Pemerintah Desa Banjarsari. Seluruh Hak Cipta Dilindungi.</span>
+			</div>
+		</footer>
+	</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

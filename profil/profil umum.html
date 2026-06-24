@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Profil Umum - Desa Banjarsari</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+			margin: 0;
+		}
+
+		/* ===== NAVBAR ===== */
+		.navbar { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+		.menu {
+			text-decoration: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			transition: color 0.2s;
+		}
+		.menu:hover { color: #D4AF37; }
+
+		.dropdown { position: relative; }
+
+		.dropbtn {
+			background: none;
+			border: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			cursor: pointer;
+			font-family: inherit;
+			padding: 0;
+			transition: color 0.2s;
+		}
+		.dropbtn:hover, .dropbtn.active-page { color: #D4AF37; }
+
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			top: calc(100% + 10px);
+			left: 0;
+			min-width: 220px;
+			background: #fff;
+			box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+			border-radius: 10px;
+			overflow: hidden;
+			z-index: 999;
+			border: 1px solid #E1E3E4;
+		}
+		.dropdown-content a {
+			display: block;
+			padding: 11px 16px;
+			text-decoration: none;
+			color: #404941;
+			font-size: 14px;
+			font-weight: 500;
+			transition: background 0.15s;
+		}
+		.dropdown-content a:hover { background: #F3F4F5; color: #00401E; }
+		.dropdown-content a.active {
+			background: #F3F4F5;
+			color: #00401E;
+			font-weight: 700;
+			border-left: 3px solid #00401E;
+		}
+		.dropdown:hover .dropdown-content,
+		.dropdown:focus-within .dropdown-content { display: block; }
+
+		/* ===== HERO ===== */
+		.hero-section {
+			background-image: url('https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/0mzk6ho8_expires_30_days.png');
+			background-size: cover;
+			background-position: center;
+			background-color: #00401E;
+		}
+
+		/* ===== BAR CHART (demografi) ===== */
+		.bar-chart {
+			display: flex;
+			align-items: flex-end;
+			gap: 16px;
+			height: 160px;
+			padding: 16px;
+			background: #EDEEEF;
+			border-radius: 12px;
+			justify-content: center;
+		}
+		.bar-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+		.bar { width: 48px; border-radius: 8px 8px 0 0; }
+		.bar-label { font-size: 12px; color: #404941; font-weight: 500; }
+
+		/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="flex flex-col bg-white min-h-screen">
+
+	<!-- ===== HEADER / NAVBAR ===== -->
+	<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown active" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html" class="active-link">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Mengenal Lebih Dekat Sejarah, Demografi, dan Potensi Unggulan Wilayah Kami &nbsp;•&nbsp;
+			Data dan Fakta Terkini Wilayah Kami Tersedia Lengkap di Sini. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+	<!-- ===== HERO ===== -->
+	<section class="hero-section relative flex items-center justify-center px-6 py-32 min-h-[400px]">
+		<!-- Overlay gelap -->
+		<div class="absolute inset-0 bg-[#00401E] opacity-85"></div>
+
+		<div class="relative z-10 flex flex-col items-center text-center gap-4 max-w-2xl">
+			<span class="bg-[#D4AF37] text-[#00401E] text-xs font-bold py-1 px-5 rounded-full tracking-widest">
+				PROFIL DESA
+			</span>
+			<h1 class="text-white text-4xl md:text-5xl font-bold leading-tight">
+				Profil Umum Desa Banjarsari
+			</h1>
+			<p class="text-white/90 text-lg leading-relaxed">
+				Mewujudkan Tata Kelola Desa yang Transparan, Akuntabel, dan Sejahtera
+				Berbasis Potensi Kearifan Lokal Kebumen.
+			</p>
+			<div class="flex flex-wrap justify-center gap-4 pt-2">
+				<a href="#sejarah"
+					class="bg-[#D4AF37] text-[#0F592F] font-bold text-base py-3 px-8 rounded-xl hover:bg-yellow-400 transition-colors"
+					style="box-shadow: 0 4px 15px rgba(0,0,0,0.2)">
+					Jelajahi Sejarah
+				</a>
+				<a href="#statistik"
+					class="text-white font-normal text-base py-3 px-8 rounded-xl border border-white/50 bg-white/10 hover:bg-white/20 transition-colors backdrop-blur-sm">
+					Data Statistik
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== KONTEN UTAMA ===== -->
+	<main class="flex flex-wrap gap-8 px-6 md:px-10 py-12">
+
+		<!-- ===== KOLOM KIRI ===== -->
+		<div class="flex-[2] min-w-[320px] flex flex-col gap-8">
+
+			<!-- 1. Sejarah Desa -->
+			<div id="sejarah" class="bg-white rounded-xl border border-[#BFC9BE]/30 p-8 flex flex-col gap-6"
+				style="box-shadow: 0px 1px 2px #0000000D">
+
+				<div class="flex items-center gap-3">
+					<div class="bg-[#0F592F] p-2 rounded-lg">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+							<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+						</svg>
+					</div>
+					<h2 class="text-[#00401E] text-2xl font-semibold">Sejarah Desa</h2>
+				</div>
+
+				<div class="flex flex-col gap-4">
+					<p class="text-[#404941] text-base leading-relaxed">
+						Desa Banjarsari memiliki akar sejarah yang kuat di wilayah Kecamatan Gombong,
+						Kabupaten Kebumen. Berdasarkan catatan tutur sepuh, nama <strong>'Banjarsari'</strong> berasal dari kata
+						<em>'Banjar'</em> yang berarti barisan dan <em>'Sari'</em> yang berarti bunga atau inti keindahan.
+					</p>
+
+					<p class="text-[#404941] text-base leading-relaxed">
+						Sejak era kolonial hingga kemerdekaan, desa ini menjadi pusat agraris yang menyokong
+						kebutuhan pangan wilayah sekitar. Kepemimpinan desa dari masa ke masa senantiasa
+						menjaga nilai-nilai gotong royong yang menjadi pondasi utama pembangunan fisik dan
+						mental masyarakat Banjarsari hingga saat ini.
+					</p>
+
+					<!-- Kutipan -->
+					<blockquote class="border-l-4 border-[#D4AF37] pl-4 bg-white py-2">
+						<p class="text-[#404941] text-base italic leading-relaxed">
+							"Menjaga warisan leluhur melalui inovasi digital untuk masa depan Banjarsari yang lebih baik."
+						</p>
+					</blockquote>
+
+					<p class="text-[#404941] text-base leading-relaxed">
+						Pemerintahan Desa Banjarsari saat ini terus bertransformasi menuju desa digital, tanpa
+						meninggalkan karakteristik masyarakat agraris yang religius dan santun.
+					</p>
+				</div>
+			</div>
+
+			<!-- 2. Geografis & Wilayah -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/30 p-8 flex flex-col gap-6"
+				style="box-shadow: 0px 1px 2px #0000000D">
+
+				<div class="flex items-center gap-3">
+					<div class="bg-[#0F592F] p-2 rounded-lg">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+							<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/>
+						</svg>
+					</div>
+					<h2 class="text-[#00401E] text-2xl font-semibold">Geografis &amp; Wilayah</h2>
+				</div>
+
+				<!-- Statistik luas & ketinggian -->
+				<div class="flex flex-wrap gap-4">
+					<div class="flex-1 min-w-[140px] bg-[#EDEEEF] rounded-lg p-4 flex flex-col gap-1">
+						<span class="text-[#404941] text-sm">Luas Wilayah</span>
+						<span class="text-[#00401E] text-lg font-bold">245.8 Hektar</span>
+					</div>
+					<div class="flex-1 min-w-[140px] bg-[#EDEEEF] rounded-lg p-4 flex flex-col gap-1">
+						<span class="text-[#404941] text-sm">Ketinggian</span>
+						<span class="text-[#00401E] text-lg font-bold">15 mdpl</span>
+					</div>
+				</div>
+
+				<p class="text-[#404941] text-base leading-relaxed">
+					Banjarsari terletak pada koordinat strategis di jalur penghubung antar desa.
+					Batas wilayah meliputi:
+				</p>
+
+				<!-- Batas wilayah -->
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+						<span class="w-16 text-[#D4AF37] font-bold text-base">Utara</span>
+						<span class="text-[#404941] text-base">Desa Semanding &amp; Sidayu</span>
+					</div>
+					<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+						<span class="w-16 text-[#D4AF37] font-bold text-base">Selatan</span>
+						<span class="text-[#404941] text-base">Kelurahan Gombong</span>
+					</div>
+					<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+						<span class="w-16 text-[#D4AF37] font-bold text-base">Timur</span>
+						<span class="text-[#404941] text-base">Desa Wero</span>
+					</div>
+					<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+						<span class="w-16 text-[#D4AF37] font-bold text-base">Barat</span>
+						<span class="text-[#404941] text-base">Sungai Gombong</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- 3. Demografi Penduduk -->
+			<div id="statistik" class="bg-white rounded-xl border border-[#BFC9BE]/30 p-8 flex flex-col gap-6"
+				style="box-shadow: 0px 1px 2px #0000000D">
+
+				<div class="flex items-center gap-3">
+					<div class="bg-[#0F592F] p-2 rounded-lg">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+							<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+							<path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+						</svg>
+					</div>
+					<h2 class="text-[#00401E] text-2xl font-semibold">Demografi Penduduk</h2>
+				</div>
+
+				<!-- Bar chart sederhana -->
+				<div class="bar-chart">
+					<div class="bar-item">
+						<span class="text-xs text-[#404941] font-semibold">2.320</span>
+						<div class="bar bg-[#00401E]" style="height: 128px;"></div>
+						<span class="bar-label">Laki-laki</span>
+					</div>
+					<div class="bar-item">
+						<span class="text-xs text-[#404941] font-semibold">2.200</span>
+						<div class="bar bg-[#735C00]" style="height: 96px;"></div>
+						<span class="bar-label">Perempuan</span>
+					</div>
+					<div class="bar-item">
+						<span class="text-xs text-[#404941] font-semibold">1.245</span>
+						<div class="bar bg-[#D4AF37]" style="height: 72px;"></div>
+						<span class="bar-label">KK</span>
+					</div>
+				</div>
+
+				<p class="text-[#404941] text-base leading-relaxed">
+					Berdasarkan data kependudukan tahun 2023, Desa Banjarsari memiliki total populasi
+					sebanyak <strong>4.520 jiwa</strong> yang tersebar di 4 RW dan 12 RT. Mayoritas penduduk bermata
+					pencaharian sebagai petani, pedagang, dan karyawan swasta.
+				</p>
+			</div>
+		</div>
+
+		<!-- ===== KOLOM KANAN (SIDEBAR) ===== -->
+		<div class="flex flex-col gap-6 min-w-[280px] w-full md:w-80">
+
+			<!-- Statistik Cepat -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/30 p-6 flex flex-col gap-5"
+				style="box-shadow: 0px 1px 2px #0000000D">
+				<div class="border-b border-[#BFC9BE] pb-3">
+					<h3 class="text-[#00401E] text-lg font-semibold">Statistik Cepat</h3>
+				</div>
+				<div class="flex flex-col gap-3">
+					<div class="flex items-center justify-between bg-[#F3F4F5] px-3 py-3 rounded-lg">
+						<span class="text-[#404941] text-sm">Total Penduduk</span>
+						<span class="text-[#00401E] text-base font-bold">4.520</span>
+					</div>
+					<div class="flex items-center justify-between bg-[#F3F4F5] px-3 py-3 rounded-lg">
+						<span class="text-[#404941] text-sm">Kepala Keluarga</span>
+						<span class="text-[#00401E] text-base font-bold">1.245</span>
+					</div>
+					<div class="flex items-center justify-between bg-[#F3F4F5] px-3 py-3 rounded-lg">
+						<span class="text-[#404941] text-sm">Luas Pertanian</span>
+						<span class="text-[#00401E] text-base font-bold">180 Ha</span>
+					</div>
+					<div class="flex items-center justify-between bg-[#F3F4F5] px-3 py-3 rounded-lg">
+						<span class="text-[#404941] text-sm">Status Desa</span>
+						<span class="bg-[#28A745]/10 text-[#28A745] text-sm font-semibold px-3 py-1 rounded">
+							Mandiri
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Lensa Desa / Galeri -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/30 p-6 flex flex-col gap-4 overflow-hidden"
+				style="box-shadow: 0px 1px 2px #0000000D">
+				<div class="flex items-center justify-between">
+					<h3 class="text-[#00401E] text-lg font-semibold">Lensa Desa</h3>
+					<a href="../galeri.html" class="text-[#00401E] text-xs font-bold hover:underline">Lihat Semua →</a>
+				</div>
+				<!-- Placeholder galeri -->
+				<div class="grid grid-cols-2 gap-2">
+					<div class="bg-[#EDEEEF] rounded-lg h-28 flex items-center justify-center">
+						<span class="text-4xl">🌾</span>
+					</div>
+					<div class="bg-[#EDEEEF] rounded-lg h-28 flex items-center justify-center">
+						<span class="text-4xl">🏡</span>
+					</div>
+					<div class="bg-[#EDEEEF] rounded-lg h-20 flex items-center justify-center col-span-2">
+						<span class="text-4xl">🌿</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Layanan Mandiri CTA -->
+			<div class="relative bg-[#0F592F] rounded-xl p-6 flex flex-col gap-3 overflow-hidden"
+				style="box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)">
+				<!-- Blur dekoratif -->
+				<div class="absolute -top-5 -right-5 w-32 h-32 rounded-full bg-[#D4AF37]/10"
+					style="filter: blur(20px)"></div>
+
+				<h3 class="text-white text-lg font-semibold relative z-10">Layanan Mandiri</h3>
+				<p class="text-white/70 text-sm leading-relaxed relative z-10">
+					Urus surat menyurat dan administrasi desa lebih cepat secara online.
+				</p>
+				<a href="../layanan-mandiri.html"
+					class="relative z-10 inline-flex items-center gap-2 bg-white text-[#0F592F] font-bold text-sm py-2 px-6 rounded-lg hover:bg-gray-100 transition-colors self-start mt-1">
+					Buka Portal
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+						<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+					</svg>
+				</a>
+			</div>
+		</div>
+	</main>
+
+	<!-- ===== FOOTER ===== -->
+	<footer class="bg-[#0F592F] pt-14 pb-8 px-6 md:px-10 mt-auto">
+		<div class="flex flex-wrap gap-10 pb-10 border-b border-white/10">
+
+			<!-- Info Desa -->
+			<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+				<h4 class="text-[#D4AF37] text-lg font-semibold">Desa Banjarsari</h4>
+				<p class="text-white/80 text-sm leading-relaxed max-w-[320px]">
+					Jl. Balai Desa No. 1, Banjarsari,<br/>
+					Gombong, Kebumen, Jawa Tengah 54411.<br/>
+					Portal informasi resmi untuk pelayanan masyarakat.
+				</p>
+			</div>
+
+			<!-- Navigasi -->
+			<div class="flex flex-col gap-4">
+				<h4 class="text-white text-sm font-semibold border-b border-white/10 pb-2">Navigasi</h4>
+				<div class="flex flex-col gap-3">
+					<a href="#" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Visi Misi</a>
+					<a href="topsis.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Struktur Organisasi</a>
+					<a href="../transparansi/transparansi-anggaran.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Transparansi Dana</a>
+					<a href="../kontak.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Kontak Kami</a>
+				</div>
+			</div>
+
+			<!-- Kontak -->
+			<div class="flex flex-col gap-4">
+				<h4 class="text-white text-sm font-semibold border-b border-white/10 pb-2">Kontak</h4>
+				<div class="flex flex-col gap-3">
+					<p class="text-white/80 text-sm">Jl. Balai Desa No. 1, Banjarsari,<br/>Gombong, Kebumen 54411</p>
+					<p class="text-white/80 text-sm">Email: info@banjarsari-kebumen.go.id</p>
+					<p class="text-white/80 text-sm">Telp: (0287) 445xxx</p>
+				</div>
+			</div>
+
+			<!-- Ikuti Kami -->
+			<div class="flex flex-col gap-4">
+				<h4 class="text-white text-sm font-semibold border-b border-white/10 pb-2">Ikuti Kami</h4>
+				<div class="flex gap-3">
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+						Facebook
+					</a>
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+						Instagram
+					</a>
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+						YouTube
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="flex justify-center pt-6">
+			<p class="text-white/50 text-sm text-center">
+				© 2024 Pemerintah Desa Banjarsari. Kebumen Regency.
+			</p>
+		</div>
+	</footer>
+
+</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

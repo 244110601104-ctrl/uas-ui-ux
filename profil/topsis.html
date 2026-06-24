@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>TOPSIS - Desa Banjarsari</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: system-ui, -apple-system, sans-serif;
+			margin: 0;
+		}
+
+		/* ===== NAVBAR ===== */
+		.navbar {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			flex-wrap: wrap;
+		}
+
+		.menu {
+			text-decoration: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+		}
+
+		.menu:hover {
+			color: #D4AF37;
+		}
+
+		/* ===== DROPDOWN ===== */
+		.dropdown {
+			position: relative;
+		}
+
+		.dropbtn {
+			background: none;
+			border: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			cursor: pointer;
+			font-family: inherit;
+			padding: 0;
+			transition: color 0.2s;
+		}
+
+		.dropbtn:hover,
+		.dropbtn.active-page {
+			color: #D4AF37;
+		}
+
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			top: calc(100% + 10px);
+			left: 0;
+			min-width: 220px;
+			background: #fff;
+			box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+			border-radius: 10px;
+			overflow: hidden;
+			z-index: 999;
+			border: 1px solid #E1E3E4;
+		}
+
+		.dropdown-content a {
+			display: block;
+			padding: 11px 16px;
+			text-decoration: none;
+			color: #404941;
+			font-size: 14px;
+			font-weight: 500;
+			transition: background 0.15s;
+		}
+
+		.dropdown-content a:hover {
+			background: #F3F4F5;
+			color: #00401E;
+		}
+
+		.dropdown-content a.active {
+			background: #F3F4F5;
+			color: #00401E;
+			font-weight: 700;
+			border-left: 3px solid #00401E;
+		}
+
+		.dropdown:hover .dropdown-content,
+		.dropdown:focus-within .dropdown-content {
+			display: block;
+		}
+
+		/* ===== TICKER ===== */
+		.ticker-wrap {
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.ticker-text {
+			display: inline-block;
+			animation: ticker 30s linear infinite;
+		}
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="flex flex-col bg-white min-h-screen">
+
+	<!-- ===== HEADER / NAVBAR ===== -->
+	<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown active" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html" class="active-link">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide">
+			Pedoman Tugas Pokok dan Fungsi (TUPOKSI) Seluruh Elemen Organisasi &nbsp;•&nbsp;
+			 Bekerja Sesuai Regulasi, Berorientasi pada Hasil dan Manfaat Publik &nbsp;•&nbsp;
+			Uraian Tanggung Jawab yang Jelas demi Akuntabilitas Kinerja &nbsp;•&nbsp;
+			Menjadi Dasar Hukum dan Arah Kebijakan dalam Setiap Langkah Pelayanan. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+	<!-- ===== HERO ===== -->
+	<section class="relative flex flex-col items-start justify-center px-10 md:px-20 py-24"
+		style="background: linear-gradient(180deg, #00401EF0, #00401E99)">
+
+		<div class="inline-flex bg-[#D4AF37] py-1 px-4 rounded-full mb-5">
+			<span class="text-[#00401E] text-xs font-bold tracking-widest">TUGAS POKOK &amp; FUNGSI</span>
+		</div>
+
+		<h1 class="text-white text-4xl md:text-5xl font-bold max-w-[640px] mb-4 leading-tight">
+			Pedoman Kerja &amp; Tanggung Jawab Perangkat Desa
+		</h1>
+
+		<p class="text-white text-lg max-w-[660px] mb-10 leading-relaxed">
+			Mengenal lebih dalam struktur organisasi dan uraian tugas Pemerintah Desa Banjarsari
+			untuk menciptakan transparansi dan akuntabilitas dalam pelayanan publik.
+		</p>
+
+		<div class="flex flex-wrap items-center gap-10">
+			<div class="flex items-center gap-3">
+				<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/82zlkl50_expires_30_days.png"
+					class="w-12 h-12 rounded-full object-fill" alt="Admin" />
+				<div class="flex flex-col">
+					<span class="text-white text-[10px] tracking-widest">ADMIN PUBLIKASI</span>
+					<span class="text-white text-base font-semibold">Aditya Dilly Pamuji</span>
+				</div>
+			</div>
+			<div class="flex items-center gap-3">
+				<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/mv0php83_expires_30_days.png"
+					class="w-12 h-12 rounded-full object-fill" alt="Tanggal" />
+				<div class="flex flex-col">
+					<span class="text-white text-[10px] tracking-widest">TERAKHIR UPDATE</span>
+					<span class="text-white text-base font-semibold">22 November 2023</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== MAIN CONTENT ===== -->
+	<main class="flex flex-col gap-10 px-6 md:px-10 py-12">
+
+		<!-- Baris 1: Kepala Desa + Sidebar -->
+		<div class="flex flex-wrap items-start gap-8">
+
+			<!-- Kartu Kepala Desa -->
+			<div class="flex-[2] min-w-[320px] bg-white rounded-2xl overflow-hidden border border-[#BFC9BE]"
+				style="box-shadow: 0px 1px 2px #0000000D">
+
+				<!-- Header kartu -->
+				<div class="flex items-center bg-[#00401E] py-8 px-8 gap-6">
+					<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/4gx2ft8t_expires_30_days.png"
+						class="w-20 h-20 object-fill" alt="Kepala Desa" />
+					<div class="flex flex-col gap-2">
+						<span class="bg-[#D4AF37] text-[#00401E] text-xs font-bold py-1 px-4 rounded-full self-start">
+							PEMIMPIN WILAYAH
+						</span>
+						<span class="text-white text-3xl font-bold">Kepala Desa</span>
+					</div>
+				</div>
+
+				<!-- Body kartu -->
+				<div class="flex flex-col p-8 gap-8">
+					<p class="text-[#404941] text-base leading-relaxed border-l-4 border-[#D4AF37] pl-4 italic">
+						"Kepala Desa berkedudukan sebagai Kepala Pemerintah Desa yang memimpin penyelenggaraan
+						Pemerintahan Desa, melaksanakan pembangunan, pembinaan kemasyarakatan, dan pemberdayaan
+						masyarakat Desa."
+					</p>
+
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+						<!-- Bidang 1 -->
+						<div class="flex items-start gap-4">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/q9mrpz07_expires_30_days.png"
+								class="w-12 h-12 object-fill shrink-0" alt="" />
+							<div>
+								<p class="text-[#00401E] font-semibold mb-1">Bidang Pemerintahan</p>
+								<p class="text-[#404941] text-sm leading-relaxed">
+									Menyelenggarakan tata kelola, penetapan peraturan desa, urusan pertanahan, dan kependudukan.
+								</p>
+							</div>
+						</div>
+						<!-- Bidang 2 -->
+						<div class="flex items-start gap-4">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/g77zonau_expires_30_days.png"
+								class="w-12 h-12 object-fill shrink-0" alt="" />
+							<div>
+								<p class="text-[#00401E] font-semibold mb-1">Bidang Pembangunan</p>
+								<p class="text-[#404941] text-sm leading-relaxed">
+									Penyediaan sarana prasarana perdesaan, fasilitasi pendidikan dasar, dan pelayanan kesehatan masyarakat.
+								</p>
+							</div>
+						</div>
+						<!-- Bidang 3 -->
+						<div class="flex items-start gap-4">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/ebi034om_expires_30_days.png"
+								class="w-12 h-12 object-fill shrink-0" alt="" />
+							<div>
+								<p class="text-[#00401E] font-semibold mb-1">Kemasyarakatan</p>
+								<p class="text-[#404941] text-sm leading-relaxed">
+									Pembinaan sosial budaya, pemeliharaan ketentraman, keagamaan, dan kerukunan warga desa.
+								</p>
+							</div>
+						</div>
+						<!-- Bidang 4 -->
+						<div class="flex items-start gap-4">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/f65j6kpa_expires_30_days.png"
+								class="w-12 h-12 object-fill shrink-0" alt="" />
+							<div>
+								<p class="text-[#00401E] font-semibold mb-1">Pemberdayaan</p>
+								<p class="text-[#404941] text-sm leading-relaxed">
+									Penguatan ekonomi lokal, pemberdayaan pemuda, olahraga, dan pengelolaan lingkungan hidup.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Sidebar: Statistik + Layanan Mandiri -->
+			<div class="flex flex-col gap-6 min-w-[280px] w-full md:w-auto">
+
+				<!-- Statistik Pengunjung -->
+				<div class="bg-white p-6 rounded-2xl border border-[#BFC9BE] flex flex-col gap-4"
+					style="box-shadow: 0px 1px 2px #0000000D">
+					<p class="text-[#191C1D] text-base font-semibold">Statistik Pengunjung</p>
+
+					<div class="flex flex-col gap-3">
+						<div class="flex items-center justify-between bg-[#F8F9FA] px-4 py-3 rounded-xl">
+							<div class="flex items-center gap-3">
+								<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/spccqk6q_expires_30_days.png"
+									class="w-[18px] h-5 object-fill" alt="" />
+								<span class="text-[#191C1D] text-sm">Hari Ini</span>
+							</div>
+							<span class="bg-[#00401E1A] text-[#00401E] text-sm font-bold px-4 py-1 rounded-full">28</span>
+						</div>
+						<div class="flex items-center justify-between bg-[#F8F9FA] px-4 py-3 rounded-xl">
+							<div class="flex items-center gap-3">
+								<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/e54o7bf9_expires_30_days.png"
+									class="w-[18px] h-5 object-fill" alt="" />
+								<span class="text-[#191C1D] text-sm">Bulan Ini</span>
+							</div>
+							<span class="bg-[#00401E1A] text-[#00401E] text-sm font-bold px-4 py-1 rounded-full">729</span>
+						</div>
+						<div class="flex items-center justify-between bg-[#00401E] px-4 py-3 rounded-xl">
+							<div class="flex items-center gap-3">
+								<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/s8fvgl8s_expires_30_days.png"
+									class="w-[18px] h-[18px] object-fill" alt="" />
+								<span class="text-white text-sm">Total Kunjungan</span>
+							</div>
+							<span class="text-[#D4AF37] text-sm font-bold">138.511</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Layanan Mandiri -->
+				<div class="bg-[#FED65B] p-6 rounded-2xl flex flex-col gap-3" style="box-shadow: 0px 4px 6px #0000001A">
+					<p class="text-[#745C00] text-xl font-semibold">Layanan Mandiri</p>
+					<p class="text-[#745C00] text-sm leading-relaxed">
+						Akses pengajuan surat keterangan dan administrasi kependudukan secara online tanpa antri.
+					</p>
+					<a href="../layanan-mandiri.html"
+						class="flex items-center justify-center gap-3 bg-[#00401E] text-white text-sm font-bold py-3 px-6 rounded-xl hover:bg-[#003318] transition-colors mt-2">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/ol94zins_expires_30_days.png"
+							class="w-4 h-4 object-fill" alt="" />
+						BUKA PORTAL LAYANAN
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== SEKRETARIS DESA ===== -->
+		<div class="bg-white rounded-2xl overflow-hidden border border-[#BFC9BE]"
+			style="box-shadow: 0px 1px 2px #0000000D">
+
+			<!-- Header -->
+			<div class="flex items-center bg-[#003A59] py-7 px-8 gap-5">
+				<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/85sjj473_expires_30_days.png"
+					class="w-16 h-16 object-fill" alt="Sekretaris Desa" />
+				<div class="flex flex-col gap-1">
+					<span class="bg-white/20 text-[#CBE6FF] text-xs font-bold py-1 px-3 rounded-full self-start">
+						KEPALA SEKRETARIAT
+					</span>
+					<span class="text-white text-3xl font-bold">Sekretaris Desa</span>
+				</div>
+			</div>
+
+			<!-- Body -->
+			<div class="p-8 flex flex-col gap-6">
+				<p class="text-[#404941] text-base leading-relaxed">
+					Membantu Kepala Desa dalam bidang administrasi pemerintahan dan mengoordinasikan
+					tugas-tugas perangkat desa lainnya.
+				</p>
+
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+					<div class="flex items-center gap-4 bg-[#F3F4F5] px-5 py-4 rounded-xl border border-[#BFC9BE]">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/k847i7wq_expires_30_days.png"
+							class="w-6 h-6 object-fill shrink-0" alt="" />
+						<span class="text-[#191C1D] text-sm font-medium">Ketatausahaan &amp; Kearsipan</span>
+					</div>
+					<div class="flex items-center gap-4 bg-[#F3F4F5] px-5 py-4 rounded-xl border border-[#BFC9BE]">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/6a2tte2w_expires_30_days.png"
+							class="w-6 h-5 object-fill shrink-0" alt="" />
+						<span class="text-[#191C1D] text-sm font-medium">Manajemen Keuangan Desa</span>
+					</div>
+					<div class="flex items-center gap-4 bg-[#F3F4F5] px-5 py-4 rounded-xl border border-[#BFC9BE]">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/g68d6m7b_expires_30_days.png"
+							class="w-6 h-6 object-fill shrink-0" alt="" />
+						<span class="text-[#191C1D] text-sm font-medium">Administrasi Aset &amp; Umum</span>
+					</div>
+					<div class="flex items-center gap-4 bg-[#F3F4F5] px-5 py-4 rounded-xl border border-[#BFC9BE]">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/mjr8ihah_expires_30_days.png"
+							class="w-6 h-6 object-fill shrink-0" alt="" />
+						<span class="text-[#191C1D] text-sm font-medium">Penyusunan Perencanaan &amp; Laporan</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== KEPALA URUSAN & KEPALA SEKSI ===== -->
+		<div class="flex flex-wrap gap-6">
+
+			<!-- Kepala Urusan -->
+			<div class="flex-1 min-w-[280px] bg-[#F3F4F5] rounded-2xl p-8 border border-[#BFC9BE]">
+				<div class="flex items-center gap-4 mb-6">
+					<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/elnkzp0s_expires_30_days.png"
+						class="w-14 h-14 object-fill" alt="" />
+					<div>
+						<p class="text-[#191C1D] text-2xl font-semibold">Kepala Urusan</p>
+						<p class="text-[#191C1D] text-[11px] tracking-widest">FUNGSI STAFFING / ADMINISTRATIF</p>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<!-- KAUR TU & UMUM (expanded) -->
+					<div class="bg-white rounded-xl border border-[#BFC9BE] p-5"
+						style="box-shadow: 0px 1px 2px #0000000D">
+						<p class="text-[#00401E] font-semibold mb-2">KAUR TU &amp; UMUM</p>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Membantu Sekretaris Desa dalam urusan pelayanan administrasi umum,
+							penyediaan prasarana perangkat desa, dan administrasi aset desa.
+						</p>
+					</div>
+
+					<div class="bg-white rounded-xl border border-[#BFC9BE] p-5"
+						style="box-shadow: 0px 1px 2px #0000000D">
+						<p class="text-[#00401E] font-semibold mb-2">KAUR KEUANGAN</p>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Membantu Sekretaris Desa dalam urusan keuangan, penyusunan APBDes,
+							serta penatausahaan dan pertanggungjawaban keuangan desa.
+						</p>
+					</div>
+
+					<div class="bg-white rounded-xl border border-[#BFC9BE] p-5"
+						style="box-shadow: 0px 1px 2px #0000000D">
+						<p class="text-[#00401E] font-semibold mb-2">KAUR PERENCANAAN</p>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Membantu Sekretaris Desa dalam menyiapkan bahan perencanaan,
+							menginventarisasi data, dan menyusun laporan desa.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Kepala Seksi -->
+			<div class="flex-1 min-w-[280px] bg-[#00401E0D] rounded-2xl p-8 border border-[#00401E33]">
+				<div class="flex items-center gap-4 mb-6">
+					<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/mcc7fymc_expires_30_days.png"
+						class="w-14 h-14 object-fill" alt="" />
+					<div>
+						<p class="text-[#191C1D] text-2xl font-semibold">Kepala Seksi</p>
+						<p class="text-[#191C1D] text-[11px] tracking-widest">FUNGSI OPERASIONAL / LAPANGAN</p>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-4">
+					<div class="bg-white/70 rounded-xl border border-[#BFC9BE] p-5">
+						<div class="flex items-center gap-3 mb-3">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/78b4r895_expires_30_days.png"
+								class="w-4 h-4 object-fill" alt="" />
+							<span class="text-[#0F592F] font-bold text-sm tracking-wider">PEMERINTAHAN</span>
+						</div>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Urusan ketentraman, ketertiban, bina kerukunan, kependudukan, dan pertanahan.
+						</p>
+					</div>
+
+					<div class="bg-white/70 rounded-xl border border-[#BFC9BE] p-5">
+						<div class="flex items-center gap-3 mb-3">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/0qqjxvfw_expires_30_days.png"
+								class="w-5 h-4 object-fill" alt="" />
+							<span class="text-[#0F592F] font-bold text-sm tracking-wider">KESEJAHTERAAN</span>
+						</div>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Pembangunan sarana prasarana fisik, kesehatan, pendidikan, dan pemberdayaan keluarga.
+						</p>
+					</div>
+
+					<div class="bg-white/70 rounded-xl border border-[#BFC9BE] p-5">
+						<div class="flex items-center gap-3 mb-3">
+							<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/z5p6698v_expires_30_days.png"
+								class="w-4 h-4 object-fill" alt="" />
+							<span class="text-[#0F592F] font-bold text-sm tracking-wider">PELAYANAN</span>
+						</div>
+						<p class="text-[#404941] text-sm leading-relaxed">
+							Partisipasi masyarakat, pengembangan kebudayaan lokal, dan pembinaan keagamaan.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== KEPALA KEWILAYAHAN ===== -->
+		<div class="bg-[#0F592F] rounded-2xl p-8 flex flex-col gap-6" style="box-shadow: 0px 8px 10px #0000001A">
+			<div class="flex items-center gap-5">
+				<div class="bg-white/10 p-4 rounded-full" style="box-shadow: 0px 4px 6px #0000001A">
+					<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/95b893pc_expires_30_days.png"
+						class="w-6 h-6 object-fill" alt="" />
+				</div>
+				<div>
+					<p class="text-white text-base font-semibold">Kepala Kewilayahan (Kadus)</p>
+					<p class="text-[#D4AF37] text-sm font-bold tracking-wider">GARDA TERDEPAN WILAYAH DUSUN</p>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+				<!-- Keamanan -->
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center gap-2">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/ekb95te3_expires_30_days.png"
+							class="w-4 h-5 object-fill" alt="" />
+						<span class="text-[#D4AF37] font-bold text-sm">Keamanan</span>
+					</div>
+					<p class="text-white text-sm leading-relaxed">
+						Menjaga ketentraman, ketertiban, dan perlindungan warga di tingkat dusun.
+					</p>
+				</div>
+
+				<!-- Pengawasan -->
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center gap-2">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/i9wo6xsb_expires_30_days.png"
+							class="w-5 h-4 object-fill" alt="" />
+						<span class="text-[#D4AF37] font-bold text-sm">Pengawasan</span>
+					</div>
+					<p class="text-white text-sm leading-relaxed">
+						Memonitor jalannya pembangunan fisik dan sosial di wilayah kerjanya.
+					</p>
+				</div>
+
+				<!-- Pembinaan -->
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center gap-2">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/r8jm0w2e_expires_30_days.png"
+							class="w-5 h-5 object-fill" alt="" />
+						<span class="text-[#D4AF37] font-bold text-sm">Pembinaan</span>
+					</div>
+					<p class="text-white text-sm leading-relaxed">
+						Meningkatkan kesadaran masyarakat dalam menjaga kelestarian lingkungan.
+					</p>
+				</div>
+			</div>
+		</div>
+
+	</main>
+
+	<!-- ===== FOOTER ===== -->
+	<footer class="bg-[#0F592F] pt-14 pb-8 px-6 md:px-10">
+		<div class="flex flex-wrap gap-10 pb-10 border-b border-white/10">
+
+			<!-- Info Desa -->
+			<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+				<div class="flex items-center gap-3">
+					<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/0mrliouv_expires_30_days.png"
+						class="w-14 h-14 object-fill" alt="Logo" />
+					<div>
+						<p class="text-[#D4AF37] text-base font-semibold">Desa Banjarsari</p>
+						<p class="text-white text-xs tracking-widest">PEMERINTAH KABUPATEN KEBUMEN</p>
+					</div>
+				</div>
+				<p class="text-white text-sm leading-relaxed max-w-[360px]">
+					Jl. Balai Desa Banjarsari No. 1, RT 01 RW 01, Kecamatan Gombong,
+					Kabupaten Kebumen, Jawa Tengah, 54451.<br/>
+					Melayani dengan hati menuju desa mandiri dan bermartabat.
+				</p>
+			</div>
+
+			<!-- Link Cepat -->
+			<div class="flex flex-col gap-4">
+				<p class="text-[#D4AF37] text-sm font-bold tracking-widest">LINK CEPAT</p>
+				<div class="flex flex-col gap-3">
+					<a href="../profil/profil-kelembagaan.html" class="text-white text-sm hover:text-[#D4AF37] transition-colors">Profil Desa</a>
+					<a href="../transparansi/transparansi-anggaran.html" class="text-white text-sm hover:text-[#D4AF37] transition-colors">Transparansi APBDes</a>
+					<a href="../layanan-mandiri.html" class="text-white text-sm hover:text-[#D4AF37] transition-colors">Layanan Surat Online</a>
+					<a href="../program/bidang-pemberdayaan.html" class="text-white text-sm hover:text-[#D4AF37] transition-colors">Potensi Ekonomi</a>
+					<a href="../galeri.html" class="text-white text-sm hover:text-[#D4AF37] transition-colors">Galeri Kegiatan</a>
+				</div>
+			</div>
+
+			<!-- Informasi Kontak -->
+			<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+				<p class="text-[#D4AF37] text-sm font-bold tracking-widest">INFORMASI KONTAK</p>
+				<div class="flex flex-col gap-4">
+					<div class="flex items-start gap-3">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/u13rxn36_expires_30_days.png"
+							class="w-4 h-5 object-fill mt-0.5" alt="" />
+						<div>
+							<p class="text-white text-sm font-semibold">Telepon / WhatsApp</p>
+							<p class="text-white/70 text-sm">(0287) 445XXXX / 0812-XXXX-XXXX</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-3">
+						<img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/qc8o891w_expires_30_days.png"
+							class="w-5 h-5 object-fill mt-0.5" alt="" />
+						<div>
+							<p class="text-white text-sm font-semibold">Jam Operasional Pelayanan</p>
+							<p class="text-white/70 text-sm">Senin – Kamis: 07.30 – 15.30 WIB</p>
+							<p class="text-white/70 text-sm">Jumat: 07.30 – 11.00 WIB</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bottom bar -->
+		<div class="flex flex-wrap justify-between items-center gap-4 pt-6">
+			<p class="text-white/60 text-sm">© 2024 Pemerintah Desa Banjarsari. All Rights Reserved.</p>
+			<p class="text-white/60 text-sm">Kecamatan Gombong, Kabupaten Kebumen.</p>
+			<div class="flex items-center gap-3">
+				<p class="text-white/60 text-sm">Dikembangkan oleh Diskominfo Kebumen</p>
+				<span class="text-[#D4AF37] text-sm font-bold">Versi 14.2.0</span>
+			</div>
+		</div>
+	</footer>
+
+</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

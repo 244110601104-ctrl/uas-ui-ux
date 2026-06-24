@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<title>Profil Pemerintahan - Desa Banjarsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; font-family: 'Inter', sans-serif; background: #f8f9fa; color: #191c1d; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; font-family: inherit; }
+
+  .hero {
+    position: relative; height: 380px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0f592f 0%, #1a7a45 50%, #00401e 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(212,175,55,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+  }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .hero-content { position: relative; text-align: center; max-width: 720px; padding: 0 24px; }
+  .hero-content h1 {
+    font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4); margin-bottom: 16px;
+  }
+  .hero-content p {
+    font-size: 17px; color: rgba(255,255,255,0.88); line-height: 1.65;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,175,55,0.25); border: 1px solid rgba(212,175,55,0.5);
+    color: #d4af37; font-size: 12px; font-weight: 600; letter-spacing: 0.8px;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+
+  .breadcrumb-bar { background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 12px 0; }
+  .breadcrumb-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280;
+  }
+  .breadcrumb-inner a { color: #00401e; }
+  .breadcrumb-inner .sep { color: #d1d5db; }
+  .breadcrumb-inner .current { color: #191c1d; font-weight: 500; }
+
+  .page-body {
+    max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px;
+    display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start;
+  }
+
+  .visi-misi-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;
+  }
+  .vm-card {
+    background: #fff; border-radius: 14px;
+    border: 1px solid rgba(191,201,190,0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    padding: 32px;
+  }
+  .vm-card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .vm-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(0,64,30,0.1);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .vm-icon svg { width: 18px; height: 18px; }
+  .vm-card-heading span { font-size: 28px; font-weight: 700; color: #0f592f; }
+  .visi-text { font-size: 18px; font-weight: 700; color: #191c1d; line-height: 1.6; font-style: italic; }
+  .misi-list { display: flex; flex-direction: column; gap: 12px; }
+  .misi-item { display: flex; align-items: flex-start; gap: 12px; }
+  .misi-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(0,64,30,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #00401e; flex-shrink: 0; margin-top: 1px;
+  }
+  .misi-text { font-size: 14.5px; color: #404941; line-height: 1.6; }
+
+  .card {
+    background: #fff; border-radius: 14px;
+    border: 1px solid rgba(191,201,190,0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    padding: 28px; margin-bottom: 24px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .card-accent { width: 4px; height: 32px; background: #d4af37; border-radius: 999px; flex-shrink: 0; }
+  .card-title { font-size: 22px; font-weight: 700; color: #0f592f; }
+
+  .org-tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .org-top { display: flex; flex-direction: column; align-items: center; }
+  .org-box-kepala {
+    background: linear-gradient(135deg, #0f592f, #1a7a45);
+    border-radius: 12px; padding: 16px 32px; text-align: center;
+    box-shadow: 0 4px 12px rgba(15,89,47,0.3);
+  }
+  .org-box-kepala .role { font-size: 11px; font-weight: 700; color: #d4af37; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .org-box-kepala .name { font-size: 17px; font-weight: 700; color: #fff; }
+  .org-line-v { width: 2px; height: 32px; background: #bfc9be; margin: 0 auto; }
+  .org-box-sekdes {
+    background: #e7e8e9; border-radius: 10px; padding: 14px 28px; text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .org-box-sekdes .role { font-size: 11px; font-weight: 700; color: #00401e; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .org-box-sekdes .name { font-size: 15px; font-weight: 700; color: #191c1d; }
+  .org-divider { width: 100%; height: 1px; background: #bfc9be; margin: 24px 0; }
+  .org-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; }
+  .org-col-title {
+    font-size: 11px; font-weight: 700; color: #0f592f; letter-spacing: 0.6px;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .org-staff-box {
+    background: #f3f4f5; border: 1px solid rgba(191,201,190,0.22);
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 10px;
+  }
+  .org-staff-box:last-child { margin-bottom: 0; }
+  .org-staff-role { font-size: 11px; font-weight: 700; color: #191c1d; margin-bottom: 4px; }
+  .org-staff-name { font-size: 15px; font-weight: 700; color: #191c1d; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .widget {
+    background: #fff; border-radius: 14px;
+    border: 1px solid rgba(191,201,190,0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); padding: 22px;
+  }
+  .widget-title { font-size: 16px; font-weight: 600; color: #00401e; margin-bottom: 18px; }
+  .kontak-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .kontak-item:last-child { margin-bottom: 0; }
+  .kontak-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(0,64,30,0.1);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .kontak-icon svg { width: 16px; height: 16px; }
+  .kontak-label { font-size: 11px; font-weight: 600; color: #6b7280; letter-spacing: 0.4px; margin-bottom: 3px; }
+  .kontak-value { font-size: 13.5px; color: #191c1d; line-height: 1.5; }
+
+  .cta-card {
+    background: #0f592f; border-radius: 14px; padding: 24px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15,89,47,0.3);
+  }
+  .cta-card::after {
+    content: '⚙'; position: absolute; top: -8px; right: -4px;
+    font-size: 90px; opacity: 0.08; line-height: 1;
+  }
+  .cta-title { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+  .cta-desc { font-size: 13.5px; color: rgba(255,255,255,0.78); line-height: 1.6; margin-bottom: 18px; }
+  .cta-btn {
+    display: inline-block; background: #d4af37; color: #0f592f;
+    font-size: 13px; font-weight: 700; padding: 11px 20px; border-radius: 8px;
+    cursor: pointer; border: none; letter-spacing: 0.5px;
+    transition: background .15s, transform .1s;
+  }
+  .cta-btn:hover { background: #c9a42e; transform: translateY(-1px); }
+
+  footer { background: #0f592f; border-top: 4px solid #d4af37; padding: 40px 24px 24px; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px;
+    padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 28px;
+  }
+  .footer-brand-name { font-size: 17px; font-weight: 600; color: #d4af37; margin-bottom: 10px; }
+  .footer-desc { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 14px; }
+  .footer-address { display: flex; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .footer-col-title { font-size: 16px; font-weight: 600; color: #d4af37; margin-bottom: 16px; }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13.5px; color: rgba(255,255,255,0.75); transition: color .12s; }
+  .footer-links a:hover { color: #d4af37; }
+  .footer-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .quick-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 8px 14px; font-size: 13px; color: #fff;
+    cursor: pointer; white-space: nowrap;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .quick-btn:hover { background: rgba(212,175,55,0.2); border-color: #d4af37; color: #d4af37; }
+  .footer-copy { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  @media (max-width: 1000px) {
+    .page-body { grid-template-columns: 1fr; }
+    .visi-misi-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .navbar-nav { display: none; }
+    .hero-content h1 { font-size: 24px; }
+    .org-cols { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap { overflow: hidden; white-space: nowrap; }
+  .ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+  @keyframes ticker {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+  .chev { width: 12px; height: 12px; }
+  @media (max-width: 900px) { .navbar-nav { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+    <li class="nav-item">
+      <a href="../beranda.html">Beranda</a>
+    </li>
+
+    <li class="nav-item has-dropdown active" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html" class="active-link">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang & Jasa</a>
+      </div>
+    </li>
+
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ===== TICKER ===== -->
+<div style="background-color: #0F592F; padding: 12px 0; overflow: hidden; white-space: nowrap;">
+  <span class="ticker-text" style="display: inline-block; color: white; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; padding: 0 1rem;">
+    Mengenal Jajaran Pimpinan dan Struktur Tata Kelola Pemerintahan Kami &nbsp;•&nbsp;
+    Komitmen Penuh Menjalankan Good Governance (Tata Kelola Pemerintahan yang Baik) &nbsp;•&nbsp;
+    Sinergitas Antar Lembaga untuk Pelayanan Terbaik bagi Masyarakat &nbsp;•&nbsp;
+    Inovasi Kebijakan demi Kemajuan Daerah yang Berkelanjutan. &nbsp;•&nbsp;
+  </span>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Profil Pemerintahan
+    </div>
+    <h1>Profil Pemerintahan Desa Banjarsari</h1>
+    <p>Visi, misi, dan struktur organisasi pemerintah Desa Banjarsari dalam menjalankan tata kelola desa yang transparan, profesional, dan berorientasi pada kesejahteraan masyarakat.</p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb-inner">
+    <a href="../beranda.html">Beranda</a>
+    <span class="sep">›</span>
+    <a href="../profil/profil umum.html">Profil</a>
+    <span class="sep">›</span>
+    <span class="current">Profil Pemerintahan</span>
+  </div>
+</div>
+
+<main class="page-body">
+  <div class="left-col">
+
+    <div class="visi-misi-row">
+      <div class="vm-card">
+        <div class="vm-card-heading">
+          <div class="vm-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <span>Visi</span>
+        </div>
+        <p class="visi-text">"Menjadikan Desa Banjarsari sebagai desa yang mandiri, agamis, dan sejahtera melalui tata kelola pemerintahan yang bersih serta pemanfaatan potensi lokal secara berkelanjutan."</p>
+      </div>
+
+      <div class="vm-card">
+        <div class="vm-card-heading">
+          <div class="vm-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <span>Misi</span>
+        </div>
+        <div class="misi-list">
+          <div class="misi-item"><div class="misi-num">1</div><div class="misi-text">Meningkatkan profesionalisme aparatur pemerintah desa.</div></div>
+          <div class="misi-item"><div class="misi-num">2</div><div class="misi-text">Mewujudkan sistem administrasi desa yang modern dan digital.</div></div>
+          <div class="misi-item"><div class="misi-num">3</div><div class="misi-text">Mengoptimalkan pemanfaatan Dana Desa secara transparan dan tepat sasaran.</div></div>
+          <div class="misi-item"><div class="misi-num">4</div><div class="misi-text">Mendorong kemandirian ekonomi desa melalui BUMDes.</div></div>
+          <div class="misi-item"><div class="misi-num">5</div><div class="misi-text">Meningkatkan kualitas infrastruktur dan sanitasi lingkungan.</div></div>
+          <div class="misi-item"><div class="misi-num">6</div><div class="misi-text">Memperkuat nilai-nilai religius dan gotong royong masyarakat.</div></div>
+          <div class="misi-item"><div class="misi-num">7</div><div class="misi-text">Menjamin ketersediaan pelayanan kesehatan dan pendidikan bagi warga.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">
+        <div class="card-accent"></div>
+        <div class="card-title">Struktur Organisasi</div>
+      </div>
+      <div class="org-tree">
+        <div class="org-top">
+          <div class="org-box-kepala">
+            <div class="role">KEPALA DESA</div>
+            <div class="name">Bapak Sudjatmiko</div>
+          </div>
+        </div>
+        <div class="org-line-v"></div>
+        <div class="org-top">
+          <div class="org-box-sekdes">
+            <div class="role">SEKRETARIS DESA</div>
+            <div class="name">Ibu Siti Aminah</div>
+          </div>
+        </div>
+        <div class="org-divider"></div>
+        <div class="org-cols">
+          <div>
+            <div class="org-col-title">Kepala Urusan (KAUR)</div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KAUR Keuangan</div>
+              <div class="org-staff-name">Budi Santoso</div>
+            </div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KAUR Perencanaan</div>
+              <div class="org-staff-name">Rina Wijaya</div>
+            </div>
+          </div>
+          <div>
+            <div class="org-col-title">Kepala Seksi (KASI)</div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KASI Pemerintahan</div>
+              <div class="org-staff-name">Agus Prayitno</div>
+            </div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KASI Kesejahteraan</div>
+              <div class="org-staff-name">Dewi Lestari</div>
+            </div>
+          </div>
+          <div>
+            <div class="org-col-title">Kepala Dusun (KADUS)</div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KADUS I</div>
+              <div class="org-staff-name">Haryanto</div>
+            </div>
+            <div class="org-staff-box">
+              <div class="org-staff-role">KADUS II</div>
+              <div class="org-staff-name">Mulyono</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <aside class="sidebar">
+    <div class="widget">
+      <div class="widget-title">Kontak Pemerintah</div>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="kontak-label">ALAMAT KANTOR</div>
+          <div class="kontak-value">Jl. Raya Banjarsari No. 12,<br>Gombong, Kebumen 54441</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="kontak-label">EMAIL RESMI</div>
+          <div class="kontak-value">pemdes@banjarsari.id</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.36 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="kontak-label">TELEPON</div>
+          <div class="kontak-value">(0287) 123456</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-title">Layanan Mandiri</div>
+      <p class="cta-desc">Akses surat keterangan dan administrasi kependudukan secara online.</p>
+      <button class="cta-btn">BUKA PORTAL LAYANAN</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Desa Banjarsari</div>
+      <p class="footer-desc">Website Resmi Pemerintah Desa Banjarsari, Kecamatan Gombong, Kabupaten Kebumen, Jawa Tengah.</p>
+      <div class="footer-address">
+        <svg width="16" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" style="flex-shrink:0;margin-top:2px">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>Jl. Balai Desa Banjarsari RT 01 RW 01, POS 54451</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Informasi Utama</div>
+      <div class="footer-links">
+        <a href="#">Visi Misi</a>
+        <a href="#">Struktur Organisasi</a>
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Dana</a>
+        <a href="../kontak.html">Kontak Kami</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Akses Cepat</div>
+      <div class="footer-quick">
+        <button class="quick-btn">PPID Desa</button>
+        <button class="quick-btn">Laporan Keuangan</button>
+        <button class="quick-btn">Agenda Desa</button>
+      </div>
+    </div>
+  </div>
+  <p class="footer-copy">© 2024 Pemerintah Desa Banjarsari. Kabupaten Kebumen. Developed by Diskominfo.</p>
+</footer>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

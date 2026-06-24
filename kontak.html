@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>KONTAK</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: system-ui;
+		}
+.navbar{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.menu{
+    text-decoration:none;
+    color:#00401E;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    background:none;
+    border:none;
+    color:#00401E;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#FFFFFF;
+    min-width:250px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    z-index:999;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px;
+    color:#00401E;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#F1F1F1;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+	
+/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+		<div class="flex flex-col bg-white">
+		<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="profil/profil umum.html">Profil Umum</a>
+        <a href="profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item active">
+      <a href="kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Kami Siap Mendengar Keluh Kesah, Saran, dan Masukan Anda &nbsp;•&nbsp;
+			Hubungi Layanan Pengaduan Masyarakat (Helpdesk) Kami &nbsp;•&nbsp;
+			Kunjungi Kantor atau Sapa Kami Lewat Media Sosial Resmi &nbsp;•&nbsp;
+			Jarak Bukan Halangan, Komunikasi Prima Adalah Prioritas Kami. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+<div class="flex flex-col items-center self-stretch bg-[#0F592FD9] py-36 mb-[75px] gap-[13px]">
+				<span class="text-white text-[32px] font-bold" >
+					Hubungi Kami
+				</span>
+				<span class="text-white text-lg text-center w-[643px]" >
+					Kami siap melayani dan mendengarkan aspirasi warga Desa Banjarsari demi<br/>kemajuan bersama.
+				</span>
+			</div>
+			<div class="flex flex-col self-stretch mb-11 mx-[25px] gap-12">
+				<div class="flex items-center self-stretch gap-6">
+					<div class="flex flex-1 flex-col bg-white p-8 gap-6 rounded-xl" style="box-shadow: 0px 2px 12px #00000008">
+						<div class="flex flex-col items-start self-stretch">
+							<span class="text-[#00401E] text-2xl font-bold" >
+								Kirim Pesan
+							</span>
+						</div>
+						<div class="flex flex-col items-start self-stretch gap-6">
+							<div class="flex items-center self-stretch gap-6">
+								<div class="flex flex-1 flex-col items-start gap-2">
+									<span class="text-[#404941] text-base" >
+										Nama Lengkap
+									</span>
+									<input
+										type="text"
+										placeholder="Masukkan nama Anda"
+										class="self-stretch text-gray-500 bg-[#F8F9FA] text-base py-[15px] px-[13px] rounded-lg border border-solid border-[#BFC9BE]"
+									/>
+								</div>
+								<div class="flex flex-1 flex-col items-start gap-2">
+									<span class="text-[#404941] text-base" >
+										Alamat Email
+									</span>
+									<input
+										type="text"
+										placeholder="email@contoh.com"
+										class="self-stretch text-gray-500 bg-[#F8F9FA] text-base py-[15px] px-[13px] rounded-lg border border-solid border-[#BFC9BE]"
+									/>
+								</div>
+							</div>
+							<div class="flex flex-col items-start self-stretch gap-2">
+								<span class="text-[#404941] text-base" >
+									Subjek
+								</span>
+								<input
+									type="text"
+									placeholder="Apa perihal pesan Anda?"
+									class="self-stretch text-gray-500 bg-[#F8F9FA] text-base py-[15px] px-[13px] rounded-lg border border-solid border-[#BFC9BE]"
+								/>
+							</div>
+							<div class="flex flex-col items-start self-stretch pb-1.5 gap-2">
+								<span class="text-[#404941] text-base" >
+									Pesan
+								</span>
+								<div class="flex flex-col items-start self-stretch bg-[#F8F9FA] pt-[13px] pb-[133px] px-[13px] rounded-lg border border-solid border-[#BFC9BE]">
+									<span class="text-gray-500 text-base" >
+										Tuliskan pesan atau aspirasi Anda di sini...
+									</span>
+								</div>
+							</div>
+							<button class="flex flex-col items-start bg-[#00401E] text-left py-4 px-10 rounded-lg border-0"
+								onclick="alert('Pressed!')"}>
+								<span class="text-white text-base" >
+									Kirim Pesan Sekarang
+								</span>
+							</button>
+						</div>
+					</div>
+					<div class="flex flex-col shrink-0 items-center pb-[3px] gap-6">
+						<div class="flex flex-col items-start bg-white py-[34px] px-8 gap-8 rounded-xl" style="box-shadow: 0px 2px 12px #00000008">
+							<div class="flex flex-col items-start pr-[257px]">
+								<span class="text-[#00401E] text-lg font-bold" >
+									Informasi Kontak
+								</span>
+							</div>
+							<div class="flex flex-col items-center gap-6">
+								<div class="flex items-start">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/xc0wdqy3_expires_30_days.png" 
+										class="w-10 h-[45px] mr-4 object-fill"
+									/>
+									<div class="flex flex-col shrink-0 items-center mr-[78px] gap-1">
+										<div class="flex flex-col items-start pr-[163px]">
+											<span class="text-[#00401E] text-base" >
+												Alamat Kantor
+											</span>
+										</div>
+										<span class="text-[#191C1D] text-base w-[266px]" >
+											Jl. Raya Banjarsari No. 1, Gombong,<br/>Kebumen, Jawa Tengah 54411.
+										</span>
+									</div>
+								</div>
+								<div class="flex items-center">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/2porfy6e_expires_30_days.png" 
+										class="w-[42px] h-[43px] mr-4 object-fill"
+									/>
+									<div class="flex flex-col shrink-0 items-center mr-[234px] gap-1">
+										<div class="flex flex-col items-start pr-[52px]">
+											<span class="text-[#00401E] text-base" >
+												Telepon
+											</span>
+										</div>
+										<span class="text-[#191C1D] text-base" >
+											(0287) 123456
+										</span>
+									</div>
+								</div>
+								<div class="flex items-start">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/bedwauax_expires_30_days.png" 
+										class="w-11 h-[41px] mr-4 object-fill"
+									/>
+									<div class="flex flex-col shrink-0 items-center mr-[162px] gap-1">
+										<div class="flex flex-col items-start pr-[92px]">
+											<span class="text-[#00401E] text-base" >
+												Email Resmi
+											</span>
+										</div>
+										<span class="text-[#191C1D] text-base" >
+											info@banjarsari-desa.id
+										</span>
+									</div>
+								</div>
+								<div class="flex items-center">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/gm3atua4_expires_30_days.png" 
+										class="w-11 h-[45px] mr-4 object-fill"
+									/>
+									<div class="flex flex-col shrink-0 items-center mr-[92px] gap-1">
+										<div class="flex flex-col items-start pr-[125px]">
+											<span class="text-[#00401E] text-base" >
+												Jam Operasional
+											</span>
+										</div>
+										<span class="text-[#191C1D] text-base" >
+											Senin - Jumat: 08.00 - 16.00 WIB
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="flex flex-col items-start bg-white p-8 gap-6 rounded-xl" style="box-shadow: 0px 2px 12px #00000008">
+							<div class="flex flex-col items-start pr-[295px]">
+								<span class="text-[#00401E] text-lg font-bold" >
+									Media Sosial
+								</span>
+							</div>
+							<div class="flex items-center">
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/hg0gkyfe_expires_30_days.png" 
+									class="w-12 h-12 mr-4 object-fill"
+								/>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/57ihfq3o_expires_30_days.png" 
+									class="w-12 h-12 mr-4 object-fill"
+								/>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/ilvrmp9g_expires_30_days.png" 
+									class="w-12 h-12 mr-4 object-fill"
+								/>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/zuvjjizp_expires_30_days.png" 
+									class="w-12 h-12 mr-[162px] object-fill"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flex flex-col self-stretch gap-[23px]">
+					<div class="flex flex-col items-start self-stretch">
+						<span class="text-[#00401E] text-2xl font-bold" >
+							Lokasi Kantor Desa
+						</span>
+					</div>
+					<div class="flex flex-col items-center self-stretch bg-[#F3F4F5] pt-[109px] pb-[108px] px-[1px] rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 2px 12px #00000008">
+						<div class="flex flex-col items-center">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/wm7qkxjk_expires_30_days.png" 
+								class="w-[45px] h-[61px] object-fill"
+							/>
+							<span class="text-[#191C1D] text-base" >
+								Peta Interaktif Desa Banjarsari
+							</span>
+							<div class="flex flex-col items-center pt-2">
+								<div class="flex flex-col items-start px-[30px]">
+									<span class="text-[#404941] text-base text-center w-[385px]" >
+										Gunakan peta ini untuk menavigasi ke kantor kami.<br/>Terletak di pusat aktivitas warga untuk aksesibilitas<br/>maksimal.
+									</span>
+								</div>
+							</div>
+							<div class="flex flex-col items-center pt-6">
+								<div class="flex items-center gap-[17px]">
+									<button class="flex flex-col shrink-0 items-start bg-[#00401E] text-left py-2 px-[23px] rounded-lg border-0"
+										onclick="alert('Pressed!')"}>
+										<span class="text-white text-base" >
+											Buka di Google Maps
+										</span>
+									</button>
+									<button class="flex flex-col shrink-0 items-start bg-transparent text-left py-2 px-6 rounded-lg border border-solid border-[#00401E]"
+										onclick="alert('Pressed!')"}>
+										<span class="text-[#00401E] text-base" >
+											Dapatkan Rute
+										</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="flex items-center self-stretch bg-[#00401E] py-12 pl-6">
+				<div class="flex flex-col shrink-0 items-center pb-[41px] mx-6 gap-4">
+					<div class="flex flex-col items-start pr-[233px]">
+						<span class="text-white text-lg font-bold" >
+							Desa Banjarsari
+						</span>
+					</div>
+					<div class="flex flex-col items-start pr-[11px]">
+						<span class="text-[#90D6A0] text-base w-[357px]" >
+							Pemerintah Desa Banjarsari berkomitmen untuk<br/>mewujudkan tata kelola pemerintahan yang<br/>transparan dan akuntabel.
+						</span>
+					</div>
+					<div class="flex flex-col items-center gap-2">
+						<div class="flex items-center">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/zyqdkiz2_expires_30_days.png" 
+								class="w-2.5 h-2.5 mr-2 object-fill"
+							/>
+							<span class="text-[#90D6A0] text-base mr-[241px]" >
+								(0287) 123456
+							</span>
+						</div>
+						<div class="flex items-center">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/kzcKIQnPDn/qein5j3b_expires_30_days.png" 
+								class="w-[11px] h-[9px] mr-2 object-fill"
+							/>
+							<span class="text-[#90D6A0] text-base mr-[170px]" >
+								info@banjarsari-desa.id
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="flex flex-col shrink-0 items-center pb-[53px] gap-[15px]">
+					<div class="flex flex-col items-start pr-[236px]">
+						<span class="text-[#D4AF37] text-lg font-bold" >
+							Layanan Digital
+						</span>
+					</div>
+					<div class="flex flex-col items-center gap-[11px]">
+						<div class="flex flex-col items-start pr-[196px]">
+							<span class="text-[#90D6A0] text-base" >
+								Transparansi Anggaran
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-[294px]">
+							<span class="text-[#90D6A0] text-base" >
+								Peta Desa
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-[265px]">
+							<span class="text-[#90D6A0] text-base" >
+								Regulasi Desa
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-[193px]">
+							<span class="text-[#90D6A0] text-base" >
+								Pengaduan Masyarakat
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

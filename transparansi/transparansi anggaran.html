@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Transparansi Anggaran - Desa Banjarsari</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+			margin: 0;
+			background-color: #F8F9FA;
+		}
+
+		/* ===== NAVBAR ===== */
+		.navbar { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+		.menu {
+			text-decoration: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			transition: color 0.2s;
+		}
+		.menu:hover { color: #D4AF37; }
+
+		.dropdown { position: relative; }
+
+		.dropbtn {
+			background: none;
+			border: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			cursor: pointer;
+			font-family: inherit;
+			padding: 0;
+			transition: color 0.2s;
+		}
+		.dropbtn:hover, .dropbtn.active-page { color: #D4AF37; }
+
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			top: calc(100% + 10px);
+			left: 0;
+			min-width: 220px;
+			background: #fff;
+			box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+			border-radius: 10px;
+			overflow: hidden;
+			z-index: 999;
+			border: 1px solid #E1E3E4;
+		}
+		.dropdown-content a {
+			display: block;
+			padding: 11px 16px;
+			text-decoration: none;
+			color: #404941;
+			font-size: 14px;
+			font-weight: 500;
+			transition: background 0.15s;
+		}
+		.dropdown-content a:hover { background: #F3F4F5; color: #00401E; }
+		.dropdown-content a.active {
+			background: #F3F4F5;
+			color: #00401E;
+			font-weight: 700;
+			border-left: 3px solid #00401E;
+		}
+		.dropdown:hover .dropdown-content,
+		.dropdown:focus-within .dropdown-content { display: block; }
+
+		/* ===== PROGRESS BAR ===== */
+		.progress-bar-wrap {
+			width: 100%;
+			height: 8px;
+			background: #E1E3E4;
+			border-radius: 99px;
+			overflow: hidden;
+		}
+		.progress-bar-fill {
+			height: 100%;
+			border-radius: 99px;
+			transition: width 1s ease;
+		}
+
+		/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+
+		/* ===== MAP PLACEHOLDER ===== */
+		.map-placeholder {
+			background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+			border-radius: 12px;
+			height: 200px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			border: 1px solid #BFC9BE;
+		}
+	
+/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="flex flex-col min-h-screen">
+
+	<!-- ===== HEADER / NAVBAR ===== -->
+	<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Infografis Realisasi Anggaran Pendapatan dan Belanja Secara Terbuka &nbsp;•&nbsp;
+			akyat Berhak Tahu: Kemana Saja Anggaran Publik Dialokasikan? &nbsp;•&nbsp;
+			Komitmen Menuju Wilayah yang Bersih dari Korupsi, Kolusi, dan Nepotisme &nbsp;•&nbsp;
+			Pantau Langsung Penggunaan Dana Publik demi Kepercayaan Masyarakat. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+	<!-- ===== HERO ===== -->
+	<section class="relative flex items-center justify-center px-6 py-24 min-h-[320px]"
+		style="background: linear-gradient(135deg, #00401E 0%, #0F592F 50%, #1a7040 100%)">
+		<!-- Dekorasi bulat -->
+		<div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-white/5 -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#D4AF37]/10 translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+		<div class="relative z-10 flex flex-col items-center text-center gap-4 max-w-2xl">
+			<span class="bg-[#D4AF37] text-[#00401E] text-xs font-bold py-1 px-5 rounded-full tracking-widest">
+				TRANSPARANSI PUBLIK
+			</span>
+			<h1 class="text-white text-4xl md:text-5xl font-bold leading-tight">
+				Transparansi Anggaran Desa
+			</h1>
+			<p class="text-white/85 text-lg leading-relaxed">
+				Wujud akuntabilitas publik dan keterbukaan informasi dalam pengelolaan
+				Anggaran Pendapatan dan Belanja Desa (APBDes) Banjarsari demi
+				pembangunan yang merata dan berkelanjutan.
+			</p>
+		</div>
+	</section>
+
+	<!-- ===== KONTEN UTAMA ===== -->
+	<main class="flex flex-wrap gap-8 px-6 md:px-10 py-12 max-w-[1280px] mx-auto w-full">
+
+		<!-- ===== KOLOM KIRI (2/3) ===== -->
+		<div class="flex-[2] min-w-[320px] flex flex-col gap-8">
+
+			<!-- Ringkasan Keuangan -->
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+				<!-- Total Anggaran -->
+				<div class="bg-[#00401E] rounded-xl p-6 flex flex-col gap-3">
+					<div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+							<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+						</svg>
+					</div>
+					<p class="text-white/70 text-xs font-bold tracking-widest">TOTAL ANGGARAN 2024</p>
+					<p class="text-[#D4AF37] text-2xl font-bold leading-tight">Rp<br/>1.450.000.000</p>
+				</div>
+
+				<!-- Realisasi -->
+				<div class="bg-white rounded-xl p-6 flex flex-col gap-3 border border-[#BFC9BE]/50"
+					style="box-shadow: 0 1px 2px #0000000D">
+					<div class="w-10 h-10 bg-[#00401E]/10 rounded-lg flex items-center justify-center">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00401E" stroke-width="2">
+							<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+						</svg>
+					</div>
+					<p class="text-[#404941] text-xs font-bold tracking-widest">REALISASI SAAT INI</p>
+					<p class="text-[#00401E] text-2xl font-bold leading-tight">Rp<br/>985.400.000</p>
+				</div>
+
+				<!-- Persentase -->
+				<div class="bg-white rounded-xl p-6 flex flex-col gap-3 border border-[#BFC9BE]/50"
+					style="box-shadow: 0 1px 2px #0000000D">
+					<div class="w-10 h-10 bg-[#D4AF37]/15 rounded-lg flex items-center justify-center">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+							<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+						</svg>
+					</div>
+					<p class="text-[#404941] text-xs font-bold tracking-widest">PERSENTASE REALISASI</p>
+					<p class="text-[#00401E] text-5xl font-bold">68%</p>
+					<div class="progress-bar-wrap mt-auto">
+						<div class="progress-bar-fill bg-[#D4AF37]" style="width: 68%"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Distribusi Anggaran per Bidang -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/50 overflow-hidden"
+				style="box-shadow: 0 1px 2px #0000000D">
+
+				<!-- Header seksi -->
+				<div class="flex items-center gap-3 px-6 py-4 border-b border-[#E1E3E4]">
+					<div class="w-1 h-6 bg-[#D4AF37] rounded-full"></div>
+					<h2 class="text-[#191C1D] text-lg font-semibold">Distribusi Anggaran per Bidang</h2>
+				</div>
+
+				<div class="flex flex-col gap-5 p-6">
+
+					<!-- Bidang Penyelenggaraan Pemerintahan -->
+					<div class="flex flex-col gap-2">
+						<div class="flex items-center justify-between">
+							<span class="text-[#404941] text-sm font-medium">Bidang Penyelenggaraan Pemerintahan</span>
+							<span class="text-[#00401E] text-sm font-bold">42%</span>
+						</div>
+						<div class="progress-bar-wrap">
+							<div class="progress-bar-fill bg-[#00401E]" style="width: 42%"></div>
+						</div>
+						<span class="text-[#404941] text-xs">Rp 609.000.000</span>
+					</div>
+
+					<!-- Bidang Pembangunan Desa -->
+					<div class="flex flex-col gap-2">
+						<div class="flex items-center justify-between">
+							<span class="text-[#404941] text-sm font-medium">Bidang Pembangunan Desa</span>
+							<span class="text-[#00401E] text-sm font-bold">35%</span>
+						</div>
+						<div class="progress-bar-wrap">
+							<div class="progress-bar-fill bg-[#0F592F]" style="width: 35%"></div>
+						</div>
+						<span class="text-[#404941] text-xs">Rp 507.500.000</span>
+					</div>
+
+					<!-- Bidang Pemberdayaan Masyarakat -->
+					<div class="flex flex-col gap-2">
+						<div class="flex items-center justify-between">
+							<span class="text-[#404941] text-sm font-medium">Bidang Pemberdayaan Masyarakat</span>
+							<span class="text-[#00401E] text-sm font-bold">15%</span>
+						</div>
+						<div class="progress-bar-wrap">
+							<div class="progress-bar-fill bg-[#D4AF37]" style="width: 15%"></div>
+						</div>
+						<span class="text-[#404941] text-xs">Rp 217.500.000</span>
+					</div>
+
+					<!-- Bidang Pembinaan Kemasyarakatan -->
+					<div class="flex flex-col gap-2">
+						<div class="flex items-center justify-between">
+							<span class="text-[#404941] text-sm font-medium">Bidang Pembinaan Kemasyarakatan</span>
+							<span class="text-[#00401E] text-sm font-bold">8%</span>
+						</div>
+						<div class="progress-bar-wrap">
+							<div class="progress-bar-fill bg-[#735C00]" style="width: 8%"></div>
+						</div>
+						<span class="text-[#404941] text-xs">Rp 116.000.000</span>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- Arsip Dokumen Resmi -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/50 overflow-hidden"
+				style="box-shadow: 0 1px 2px #0000000D">
+
+				<!-- Header seksi -->
+				<div class="flex items-center gap-3 px-6 py-4 border-b border-[#E1E3E4]">
+					<div class="w-1 h-6 bg-[#D4AF37] rounded-full"></div>
+					<h2 class="text-[#191C1D] text-lg font-semibold">Arsip Dokumen Resmi</h2>
+				</div>
+
+				<div class="flex flex-col divide-y divide-[#E1E3E4]">
+
+					<!-- Dokumen 1 -->
+					<div class="flex items-center justify-between gap-4 px-6 py-5 hover:bg-[#F8F9FA] transition-colors">
+						<div class="flex items-center gap-4">
+							<div class="w-10 h-10 bg-[#00401E]/10 rounded-lg flex items-center justify-center shrink-0">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00401E" stroke-width="2">
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+									<polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+									<line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+								</svg>
+							</div>
+							<div class="flex flex-col gap-0.5">
+								<p class="text-[#191C1D] text-sm font-semibold">APBDes Murni Tahun Anggaran 2024</p>
+								<p class="text-[#404941] text-xs">Diunggah: 12 Jan 2024 &nbsp;•&nbsp; PDF (2.4 MB)</p>
+							</div>
+						</div>
+						<a href="#"
+							class="shrink-0 flex items-center gap-2 bg-[#00401E] text-white text-xs font-bold py-2 px-4 rounded-lg hover:bg-[#003318] transition-colors">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+								<polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+							</svg>
+							Unduh
+						</a>
+					</div>
+
+					<!-- Dokumen 2 -->
+					<div class="flex items-center justify-between gap-4 px-6 py-5 hover:bg-[#F8F9FA] transition-colors">
+						<div class="flex items-center gap-4">
+							<div class="w-10 h-10 bg-[#D4AF37]/15 rounded-lg flex items-center justify-center shrink-0">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#735C00" stroke-width="2">
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+									<polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+									<line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+								</svg>
+							</div>
+							<div class="flex flex-col gap-0.5">
+								<p class="text-[#191C1D] text-sm font-semibold">RKPDes Tahun 2024 (Revisi III)</p>
+								<p class="text-[#404941] text-xs">Diunggah: 05 Mar 2024 &nbsp;•&nbsp; PDF (1.8 MB)</p>
+							</div>
+						</div>
+						<a href="#"
+							class="shrink-0 flex items-center gap-2 bg-[#00401E] text-white text-xs font-bold py-2 px-4 rounded-lg hover:bg-[#003318] transition-colors">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+								<polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+							</svg>
+							Unduh
+						</a>
+					</div>
+
+					<!-- Dokumen 3 -->
+					<div class="flex items-center justify-between gap-4 px-6 py-5 hover:bg-[#F8F9FA] transition-colors">
+						<div class="flex items-center gap-4">
+							<div class="w-10 h-10 bg-[#0F592F]/10 rounded-lg flex items-center justify-center shrink-0">
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F592F" stroke-width="2">
+									<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+									<polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+									<line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+								</svg>
+							</div>
+							<div class="flex flex-col gap-0.5">
+								<p class="text-[#191C1D] text-sm font-semibold">Laporan Penyelenggaraan Pemerintahan Desa (LPPD)</p>
+								<p class="text-[#404941] text-xs">Diunggah: 28 Des 2023 &nbsp;•&nbsp; PDF (3.1 MB)</p>
+							</div>
+						</div>
+						<a href="#"
+							class="shrink-0 flex items-center gap-2 bg-[#00401E] text-white text-xs font-bold py-2 px-4 rounded-lg hover:bg-[#003318] transition-colors">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+								<polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+							</svg>
+							Unduh
+						</a>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== KOLOM KANAN / SIDEBAR ===== -->
+		<div class="flex flex-col gap-6 min-w-[280px] w-full md:w-72">
+
+			<!-- Statistik Pengunjung -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/50 p-5 flex flex-col gap-4"
+				style="box-shadow: 0 1px 2px #0000000D">
+				<div class="flex items-center gap-2 pb-3 border-b border-[#E1E3E4]">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00401E" stroke-width="2">
+						<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+						<path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+					</svg>
+					<h3 class="text-[#00401E] text-base font-semibold">Statistik Pengunjung</h3>
+				</div>
+				<div class="flex flex-col gap-2">
+					<div class="flex items-center justify-between py-2 border-b border-[#F3F4F5]">
+						<span class="text-[#404941] text-sm">Hari Ini</span>
+						<span class="text-[#191C1D] text-sm font-bold">142</span>
+					</div>
+					<div class="flex items-center justify-between py-2 border-b border-[#F3F4F5]">
+						<span class="text-[#404941] text-sm">Kemarin</span>
+						<span class="text-[#191C1D] text-sm font-bold">289</span>
+					</div>
+					<div class="flex items-center justify-between py-2 border-b border-[#F3F4F5]">
+						<span class="text-[#404941] text-sm">Bulan Ini</span>
+						<span class="text-[#191C1D] text-sm font-bold">4.521</span>
+					</div>
+					<div class="flex items-center justify-between py-2">
+						<span class="text-[#404941] text-sm font-semibold">Total</span>
+						<span class="text-[#00401E] text-sm font-bold">48.912</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Arsip Transparansi per Tahun -->
+			<div class="bg-white rounded-xl border border-[#BFC9BE]/50 p-5 flex flex-col gap-3"
+				style="box-shadow: 0 1px 2px #0000000D">
+				<div class="flex items-center gap-2 pb-3 border-b border-[#E1E3E4]">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00401E" stroke-width="2">
+						<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+					</svg>
+					<h3 class="text-[#00401E] text-base font-semibold">Arsip Transparansi</h3>
+				</div>
+
+				<!-- Tahun 2024 (aktif) -->
+				<button class="flex items-center justify-between w-full bg-[#00401E] text-white px-4 py-3 rounded-lg hover:bg-[#003318] transition-colors">
+					<span class="text-sm font-bold">Tahun 2024</span>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+						<polyline points="6 9 12 15 18 9"/>
+					</svg>
+				</button>
+
+				<!-- Tahun lainnya -->
+				<button class="flex items-center justify-between w-full bg-[#F3F4F5] text-[#404941] px-4 py-3 rounded-lg hover:bg-[#E1E3E4] transition-colors">
+					<span class="text-sm">Tahun 2023</span>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<polyline points="9 18 15 12 9 6"/>
+					</svg>
+				</button>
+				<button class="flex items-center justify-between w-full bg-[#F3F4F5] text-[#404941] px-4 py-3 rounded-lg hover:bg-[#E1E3E4] transition-colors">
+					<span class="text-sm">Tahun 2022</span>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<polyline points="9 18 15 12 9 6"/>
+					</svg>
+				</button>
+				<button class="flex items-center justify-between w-full bg-[#F3F4F5] text-[#404941] px-4 py-3 rounded-lg hover:bg-[#E1E3E4] transition-colors">
+					<span class="text-sm">Tahun 2021</span>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<polyline points="9 18 15 12 9 6"/>
+					</svg>
+				</button>
+			</div>
+
+			<!-- Layanan Pengaduan -->
+			<div class="bg-[#0F592F] rounded-xl p-5 flex flex-col gap-3 relative overflow-hidden"
+				style="box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1)">
+				<!-- Dekor -->
+				<div class="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-[#D4AF37]/10"
+					style="filter: blur(16px)"></div>
+
+				<div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center relative z-10">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+						<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+					</svg>
+				</div>
+				<h3 class="text-white text-base font-semibold relative z-10">Layanan Pengaduan</h3>
+				<p class="text-white/70 text-sm leading-relaxed relative z-10">
+					Memiliki pertanyaan atau saran mengenai pengelolaan anggaran desa?
+					Sampaikan melalui kanal resmi kami.
+				</p>
+				<a href="../kontak.html"
+					class="relative z-10 inline-flex items-center justify-center gap-2 bg-[#D4AF37] text-[#00401E] font-bold text-sm py-2.5 px-5 rounded-lg hover:bg-yellow-400 transition-colors mt-1 self-start">
+					KIRIM ADUAN
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+						<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+					</svg>
+				</a>
+			</div>
+
+			<!-- Peta Lokasi Desa -->
+			<div class="map-placeholder">
+				<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00401E" stroke-width="1.5">
+					<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/>
+				</svg>
+				<p class="text-[#00401E] text-sm font-bold tracking-wider">LOKASI DESA</p>
+				<p class="text-[#404941] text-xs">Kec. Gombong, Kab. Kebumen</p>
+			</div>
+
+		</div>
+	</main>
+
+	<!-- ===== FOOTER ===== -->
+	<footer class="bg-[#0F592F] pt-14 pb-8 px-6 md:px-10 mt-auto">
+		<div class="flex flex-wrap gap-10 pb-10 border-b border-white/10 max-w-[1280px] mx-auto">
+
+			<!-- Info -->
+			<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+				<h4 class="text-[#D4AF37] text-lg font-semibold">Desa Banjarsari</h4>
+				<p class="text-white/80 text-sm leading-relaxed max-w-[320px]">
+					Membangun kemandirian desa melalui tata kelola yang transparan, akuntabel,
+					dan berbasis teknologi informasi untuk kesejahteraan seluruh warga.
+				</p>
+				<div class="flex gap-3 pt-1">
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">Facebook</a>
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">Instagram</a>
+					<a href="#" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">YouTube</a>
+				</div>
+			</div>
+
+			<!-- Informasi -->
+			<div class="flex flex-col gap-4">
+				<h4 class="text-white text-sm font-bold tracking-widest border-b border-white/10 pb-2">INFORMASI</h4>
+				<div class="flex flex-col gap-3">
+					<a href="transparansi-anggaran.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Transparansi Anggaran</a>
+					<a href="../peta-desa.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Peta Desa</a>
+					<a href="../layanan-hukum/produk-hukum.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Regulasi</a>
+				</div>
+			</div>
+
+			<!-- Bantuan -->
+			<div class="flex flex-col gap-4">
+				<h4 class="text-white text-sm font-bold tracking-widest border-b border-white/10 pb-2">BANTUAN</h4>
+				<div class="flex flex-col gap-3">
+					<a href="../kontak.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Pengaduan Masyarakat</a>
+					<a href="../sitemap.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Sitemap</a>
+					<a href="../kebijakan-privasi.html" class="text-white/80 text-sm hover:text-[#D4AF37] transition-colors">Kebijakan Privasi</a>
+				</div>
+			</div>
+
+			<!-- Hubungi Kami -->
+			<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+				<h4 class="text-white text-sm font-bold tracking-widest border-b border-white/10 pb-2">HUBUNGI KAMI</h4>
+				<div class="flex items-start gap-3">
+					<svg class="shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+						<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/>
+					</svg>
+					<p class="text-white/80 text-sm leading-relaxed">
+						Jl. Balai Desa Banjarsari No. 1,<br/>
+						Kec. Gombong, Kab. Kebumen,<br/>
+						Jawa Tengah 54411
+					</p>
+				</div>
+				<div class="flex items-center gap-3">
+					<svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+						<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+					</svg>
+					<p class="text-white/80 text-sm">(0287) 123456</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="flex justify-center pt-6 max-w-[1280px] mx-auto">
+			<p class="text-white/50 text-sm text-center">
+				© 2024 Pemerintah Desa Banjarsari. Seluruh Hak Cipta Dilindungi.
+			</p>
+		</div>
+	</footer>
+
+</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

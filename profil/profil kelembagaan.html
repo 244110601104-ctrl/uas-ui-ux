@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<title>Profil Kelembagaan - Desa Banjarsari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; font-family: 'Inter', sans-serif; background: #f8f9fa; color: #191c1d; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; font-family: inherit; }
+
+  .hero {
+    position: relative; height: 380px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0f592f 0%, #1a7a45 50%, #00401e 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(212,175,55,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+  }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+  .hero-content { position: relative; text-align: center; max-width: 720px; padding: 0 24px; }
+  .hero-content h1 {
+    font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4); margin-bottom: 16px;
+  }
+  .hero-content p {
+    font-size: 17px; color: rgba(255,255,255,0.88); line-height: 1.65;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,175,55,0.25); border: 1px solid rgba(212,175,55,0.5);
+    color: #d4af37; font-size: 12px; font-weight: 600; letter-spacing: 0.8px;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+  }
+
+  .breadcrumb-bar { background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); padding: 12px 0; }
+  .breadcrumb-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280;
+  }
+  .breadcrumb-inner a { color: #00401e; }
+  .breadcrumb-inner .sep { color: #d1d5db; }
+  .breadcrumb-inner .current { color: #191c1d; font-weight: 500; }
+
+  .page-body {
+    max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px;
+    display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start;
+  }
+
+  .card {
+    background: #fff; border-radius: 14px;
+    border: 1px solid rgba(191,201,190,0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    padding: 28px; margin-bottom: 24px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card-header {
+    display: flex; align-items: center; gap: 14px;
+    padding-bottom: 20px; border-bottom: 1px solid #bfc9be; margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(0,64,30,0.1); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .card-icon svg { width: 22px; height: 22px; }
+  .card-title { font-size: 22px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .card-subtitle { font-size: 13px; color: #6b7280; margin-top: 2px; }
+  .card-body p { font-size: 15.5px; color: #404941; line-height: 1.7; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 20px; }
+  .stat-box {
+    background: #f3f4f5; border: 1px solid rgba(191,201,190,0.22);
+    border-radius: 10px; padding: 16px;
+  }
+  .stat-label { font-size: 11px; font-weight: 600; color: #00401e; letter-spacing: 0.7px; text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-size: 18px; font-weight: 600; color: #191c1d; }
+
+  .members-box { background: rgba(225,227,228,0.3); border-radius: 10px; padding: 20px 22px; margin-top: 20px; }
+  .members-label { font-size: 11px; font-weight: 600; color: #404941; letter-spacing: 0.7px; text-transform: uppercase; margin-bottom: 14px; }
+  .members-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .member-tag { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #191c1d; }
+  .member-dot { width: 8px; height: 8px; background: #d4af37; border-radius: 50%; flex-shrink: 0; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .cta-card {
+    background: #0f592f; border-radius: 14px; padding: 24px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15,89,47,0.3);
+  }
+  .cta-card::after {
+    content: '⚙'; position: absolute; top: -8px; right: -4px;
+    font-size: 90px; opacity: 0.08; line-height: 1;
+  }
+  .cta-title { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 10px; line-height: 1.35; }
+  .cta-desc { font-size: 13.5px; color: rgba(255,255,255,0.78); line-height: 1.6; margin-bottom: 18px; }
+  .cta-btn {
+    display: inline-block; background: #d4af37; color: #0f592f;
+    font-size: 15px; font-weight: 700; padding: 11px 24px; border-radius: 8px;
+    cursor: pointer; border: none; transition: background .15s, transform .1s;
+  }
+  .cta-btn:hover { background: #c9a42e; transform: translateY(-1px); }
+
+  .widget {
+    background: #fff; border-radius: 14px;
+    border: 1px solid rgba(191,201,190,0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05); padding: 22px;
+  }
+  .widget-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .widget-heading svg { width: 18px; height: 18px; color: #00401e; }
+  .widget-heading span { font-size: 16px; font-weight: 600; color: #00401e; }
+
+  .visitor-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(191,201,190,0.22); font-size: 15px;
+  }
+  .visitor-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .visitor-row .lbl { color: #404941; }
+  .visitor-row .val { font-weight: 700; color: #00401e; font-size: 16px; }
+  .visitor-row.total .val { font-size: 18px; }
+
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .gallery-thumb {
+    border-radius: 8px; overflow: hidden; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 26px;
+  }
+  .gallery-thumb:first-child { background: linear-gradient(135deg, #52b788, #1b4332); }
+  .gallery-thumb:last-child  { background: linear-gradient(135deg, #74c69d, #2d6a4f); }
+
+  .btn-outline {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 10px;
+    border: 1px solid #00401e; border-radius: 8px;
+    font-size: 12px; font-weight: 600; color: #00401e; letter-spacing: 0.6px;
+    background: transparent; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .btn-outline:hover { background: #00401e; color: #fff; }
+
+  footer { background: #0f592f; border-top: 4px solid #d4af37; padding: 40px 24px 24px; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px;
+    padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 28px;
+  }
+  .footer-brand-name { font-size: 17px; font-weight: 600; color: #d4af37; margin-bottom: 10px; }
+  .footer-desc { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 14px; }
+  .footer-address { display: flex; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .footer-col-title { font-size: 16px; font-weight: 600; color: #d4af37; margin-bottom: 16px; }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13.5px; color: rgba(255,255,255,0.75); transition: color .12s; }
+  .footer-links a:hover { color: #d4af37; }
+  .footer-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .quick-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 8px 14px; font-size: 13px; color: #fff;
+    cursor: pointer; white-space: nowrap;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .quick-btn:hover { background: rgba(212,175,55,0.2); border-color: #d4af37; color: #d4af37; }
+  .footer-copy { max-width: 1200px; margin: 0 auto; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  @media (max-width: 900px) {
+    .page-body { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .navbar-nav { display: none; }
+    .hero-content h1 { font-size: 24px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  /* ===== TICKER ===== */
+  .ticker-wrap { overflow: hidden; white-space: nowrap; }
+  .ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+  @keyframes ticker {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+  .chev { width: 12px; height: 12px; }
+  @media (max-width: 900px) { .navbar-nav { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+    <li class="nav-item">
+      <a href="../beranda.html" class="menu">BERANDA</a>
+    </li>
+    <li class="nav-item has-dropdown active" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html" class="active-link">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang & Jasa</a>
+      </div>
+    </li>
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none">
+          <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ===== TICKER ===== -->
+<div style="background-color: #0F592F; padding: 12px 0; overflow: hidden; white-space: nowrap;">
+  <span class="ticker-text" style="display: inline-block; color: white; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; padding: 0 1rem;">
+    Pemetaan Perangkat Daerah dan Lembaga Kemasyarakatan yang Solid dan Profesional &nbsp;•&nbsp;
+    Penguatan Kapasitas Organisasi Lokal, BPD, dan Karang Taruna &nbsp;•&nbsp;
+    Kolaborasi Aktif Antara Pemerintah dan Elemen Warga &nbsp;•&nbsp;
+    Membangun Jaringan Kelembagaan yang Responsif, Adaptif, dan Merakyat. &nbsp;•&nbsp;
+  </span>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+      </svg>
+      Profil Kelembagaan
+    </div>
+    <h1>Profil Kelembagaan Desa Banjarsari</h1>
+    <p>Menjelaskan peran penting lembaga-lembaga desa dalam mendukung pembangunan berkelanjutan dan meningkatkan kesejahteraan masyarakat di wilayah Desa Banjarsari.</p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="breadcrumb-inner">
+    <a href="../beranda.html">BERANDA</a>
+    <span class="sep">›</span>
+    <a href="../profil/profil umum.html">Profil</a>
+    <span class="sep">›</span>
+    <span class="current">Profil Kelembagaan</span>
+  </div>
+</div>
+
+<main class="page-body">
+  <div class="left-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Badan Permusyawaratan Desa (BPD)</div>
+          <div class="card-subtitle">Lembaga legislatif tingkat desa</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>BPD bertugas membahas dan menyepakati Rancangan Peraturan Desa bersama Kepala Desa, menampung dan menyalurkan aspirasi masyarakat Desa, serta melakukan pengawasan kinerja Kepala Desa.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">Ketua</div><div class="stat-value">Sartiman</div></div>
+        <div class="stat-box"><div class="stat-label">Wakil Ketua</div><div class="stat-value">Trisni</div></div>
+        <div class="stat-box"><div class="stat-label">Sekretaris</div><div class="stat-value">Endah Wahyuni</div></div>
+      </div>
+      <div class="members-box">
+        <div class="members-label">Anggota Lembaga</div>
+        <div class="members-list">
+          <div class="member-tag"><div class="member-dot"></div>Fajar Setiawan</div>
+          <div class="member-tag"><div class="member-dot"></div>Agus Priono</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-title">Lembaga Pemberdayaan Masyarakat Desa (LPMD)</div>
+          <div class="card-subtitle">Lembaga mitra strategis pemerintah desa</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>LPMD membantu Pemerintah Desa dalam menyerap aspirasi masyarakat terkait perencanaan pembangunan desa dan menggerakkan masyarakat dalam pelaksanaan pembangunan desa dengan swadaya gotong royong.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">Ketua</div><div class="stat-value">Gatot Kusmardono</div></div>
+        <div class="stat-box"><div class="stat-label">Wakil Ketua</div><div class="stat-value">Trisni</div></div>
+        <div class="stat-box"><div class="stat-label">Sekretaris</div><div class="stat-value">Endah Wahyuni</div></div>
+      </div>
+      <div class="members-box">
+        <div class="members-label">Anggota Lembaga</div>
+        <div class="members-list">
+          <div class="member-tag"><div class="member-dot"></div>Fajar Setiawan</div>
+          <div class="member-tag"><div class="member-dot"></div>Agus Priono</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="cta-card">
+      <div class="cta-title">Layanan Mandiri</div>
+      <p class="cta-desc">Akses layanan surat-menyurat dan informasi kependudukan secara online dan mandiri.</p>
+      <button class="cta-btn">Masuk Layanan</button>
+    </div>
+    <div class="widget">
+      <div class="widget-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <span>Statistik Pengunjung</span>
+      </div>
+      <div class="visitor-row"><span class="lbl">Hari Ini</span><span class="val">42</span></div>
+      <div class="visitor-row"><span class="lbl">Bulan Ini</span><span class="val">743</span></div>
+      <div class="visitor-row total"><span class="lbl">Total</span><span class="val">138.525</span></div>
+    </div>
+    <div class="widget">
+      <div class="widget-heading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00401e" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span>Lensa Desa</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-thumb">🌾</div>
+        <div class="gallery-thumb">🏡</div>
+      </div>
+      <button class="btn-outline">
+        Ke Album Gallery
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+          <path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Desa Banjarsari</div>
+      <p class="footer-desc">Website Resmi Pemerintah Desa Banjarsari, Kecamatan Gombong, Kabupaten Kebumen, Jawa Tengah.</p>
+      <div class="footer-address">
+        <svg width="16" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" style="flex-shrink:0;margin-top:2px">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>Jl. Balai Desa Banjarsari RT 01 RW 01, POS 54451</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Informasi Utama</div>
+      <div class="footer-links">
+        <a href="#">Visi Misi</a>
+        <a href="#">Struktur Organisasi</a>
+        <a href="#">Transparansi Dana</a>
+        <a href="../kontak.html">Kontak Kami</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Akses Cepat</div>
+      <div class="footer-quick">
+        <button class="quick-btn" onclick="location.href='../transparansi/transparansi anggaran.html'">PPID Desa</button>
+        <button class="quick-btn" onclick="location.href='../transparansi/laporan kinerja.html'">Laporan Keuangan</button>
+        <button class="quick-btn" onclick="location.href='bidang pembangunan.html'">Agenda Desa</button>
+      </div>
+    </div>
+  </div>
+  <p class="footer-copy">© 2024 Pemerintah Desa Banjarsari. Kabupaten Kebumen. Developed by Diskominfo.</p>
+</footer>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

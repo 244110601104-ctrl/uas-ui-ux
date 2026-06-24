@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Rencana Anggaran (RPJMDes) - Desa Banjarsari</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: system-ui, -apple-system, sans-serif;
+			margin: 0;
+		}
+
+		.navbar {
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			flex-wrap: wrap;
+		}
+
+		.menu {
+			text-decoration: none;
+			color: #00401E;
+			font-size: 16px;
+			font-weight: 600;
+		}
+
+		.dropdown {
+			position: relative;
+		}
+
+		.dropbtn {
+			background: none;
+			border: none;
+			color: #00401E;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			font-family: inherit;
+			padding: 0;
+		}
+
+		.dropdown-content {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			min-width: 250px;
+			background: #fff;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+			border-radius: 8px;
+			overflow: hidden;
+			z-index: 999;
+		}
+
+		.dropdown-content a {
+			display: block;
+			padding: 12px;
+			text-decoration: none;
+			color: #00401E;
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		.dropdown-content a:hover,
+		.dropdown-content a.active {
+			background: #f3f4f5;
+		}
+
+		.dropdown-content a.active {
+			font-weight: 700;
+		}
+
+		.dropdown:hover .dropdown-content,
+		.dropdown:focus-within .dropdown-content {
+			display: block;
+		}
+
+		.dropbtn.active-page {
+			color: #D4AF37;
+		}
+	
+/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+	<div class="flex flex-col bg-white min-h-screen">
+
+		<!-- ===== HEADER / NAVBAR ===== -->
+		<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Dokumen Rencana Kerja dan Anggaran (RKA) yang Disusun Secara Partisipatif &nbsp;•&nbsp;
+			Mengalokasikan Anggaran untuk Prioritas Pembangunan Daerah &nbsp;•&nbsp;
+			Musyawarah Perencanaan Pembangunan (Musrenbang) yang Menyerap Aspirasi Bawah &nbsp;•&nbsp;
+			 Merancang Masa Depan Melalui Perencanaan Anggaran yang Matang dan Terukur.  &nbsp;•&nbsp;
+		</span>
+	</div>
+
+		<!-- ===== HERO / BREADCRUMB ===== -->
+		<section class="flex flex-col items-start px-6 md:px-16 py-14 gap-4"
+			style="background: linear-gradient(180deg, #00401EE3, #00401E66)">
+
+			<!-- Breadcrumb -->
+			<nav class="flex items-center gap-2 text-sm">
+				<a href="../beranda.html" class="text-[#90D6A0] hover:text-white">Beranda</a>
+				<span class="text-[#90D6A0]">›</span>
+				<a href="transparansi anggaran.html" class="text-[#90D6A0] hover:text-white">Rencana dan Anggaran</a>
+				<span class="text-[#90D6A0]">›</span>
+				<span class="text-white font-bold">RPJMDes</span>
+			</nav>
+
+			<h1 class="text-white text-[32px] font-bold max-w-[560px] leading-snug">
+				RPJMDes (Rencana Pembangunan Jangka Menengah Desa)
+			</h1>
+			<p class="text-white text-lg max-w-[580px] leading-relaxed">
+				Dokumen perencanaan strategis yang memuat visi, misi, dan arah pembangunan
+				Desa Banjarsari untuk jangka waktu enam tahun ke depan.
+			</p>
+		</section>
+
+		<!-- ===== KONTEN UTAMA ===== -->
+		<section class="flex flex-wrap gap-6 px-6 md:px-16 py-12">
+
+			<!-- Kolom Kiri: Daftar Dokumen -->
+			<div class="flex-[2] min-w-[320px] flex flex-col gap-5">
+
+				<!-- Header Daftar -->
+				<div class="flex justify-between items-center bg-white p-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div>
+						<h2 class="text-[#00401E] text-lg font-bold">Daftar Dokumen Perencanaan</h2>
+						<p class="text-[#404941] text-sm">Menampilkan dokumen RPJMDes resmi yang telah disahkan.</p>
+					</div>
+					<button class="flex items-center gap-2 text-[#404941] text-xs font-bold py-2 px-4 rounded-lg border border-[#BFC9BE] hover:bg-[#F3F4F5] transition-colors">
+						⚙ Filter
+					</button>
+				</div>
+
+				<!-- Dokumen: RPJMDes 2020-2026 (TERBARU) -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#00401E0D] rounded-xl flex items-center justify-center text-3xl shrink-0">📋</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#FED65B] text-[#745C00] text-[10px] font-bold py-0.5 px-2 rounded-full">TERBARU</span>
+							<span class="text-[#404941] text-[13px]">PDF • 4.2 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">RPJMDesa 2020–2026 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>👤 Aditya Dilly Pamuji</span>
+							<span>📅 19 Juni 2026</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 bg-[#00401E] text-white text-sm font-bold py-3 px-5 rounded-lg hover:bg-[#003318] transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: RPJMDes 2014-2020 -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">📋</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 3.8 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">RPJMDesa 2014–2020 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: APBDes Murni 2014-2020 -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">💰</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 12.2 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">APBDes Murni 2014–2020 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: APBDes Murni 2020-2026 -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">💰</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 8 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">APBDes Murni 2020–2026 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: APBDes Perubahan 2014-2020 -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">📝</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 26 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">APBDes Perubahan 2014–2020 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: APBDes Perubahan (6.8 MB) -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">📝</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 6.8 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">APBDes Perubahan 2014–2020 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Dokumen: RPJMDes 2009-2014 -->
+				<div class="flex items-center bg-white p-5 gap-5 rounded-xl border border-[#BFC9BE]"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-16 h-16 bg-[#F3F4F5] rounded-xl flex items-center justify-center text-3xl shrink-0">📋</div>
+					<div class="flex-1 flex flex-col gap-1">
+						<div class="flex items-center gap-2">
+							<span class="bg-[#E1E3E4] text-[#404941] text-[10px] font-bold py-0.5 px-2 rounded-full">ARSIP</span>
+							<span class="text-[#404941] text-[13px]">PDF • 3.7 MB</span>
+						</div>
+						<h3 class="text-[#191C1D] text-lg font-bold">RPJMDesa 2009–2014 Desa Banjarsari</h3>
+						<div class="flex flex-wrap items-center gap-4 text-[#404941] text-[13px]">
+							<span>🏛️ Pemerintah Desa</span>
+							<span>📅 12 Januari 2014</span>
+						</div>
+					</div>
+					<a href="#"
+						class="flex items-center gap-2 text-[#00401E] text-sm font-bold py-3 px-5 rounded-lg border border-[#00401E] hover:bg-[#00401E] hover:text-white transition-colors shrink-0">
+						⬇ Unduh
+					</a>
+				</div>
+
+				<!-- Banner Transparansi Publik -->
+				<div class="flex items-center bg-[#D4AF371A] py-5 px-6 gap-4 rounded-r-xl border-l-4 border-[#D4AF37]">
+					<span class="text-2xl">📢</span>
+					<div>
+						<p class="text-[#00401E] text-sm font-bold mb-1">Transparansi Publik</p>
+						<p class="text-[#404941] text-sm">
+							Publikasi RPJMDes merupakan wujud transparansi Pemerintah Desa Banjarsari dalam mengelola
+							pembangunan desa yang partisipatif dan akuntabel sesuai dengan UU Desa No. 6 Tahun 2014.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Kolom Kanan: Sidebar -->
+			<div class="flex-1 min-w-[260px] flex flex-col gap-6">
+
+				<!-- Statistik Pengunjung -->
+				<div class="flex flex-col bg-white p-6 rounded-xl border border-[#BFC9BE] gap-4"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="flex items-center gap-2">
+						<span class="text-lg">📊</span>
+						<span class="text-[#00401E] text-lg font-bold">Statistik Pengunjung</span>
+					</div>
+					<div class="flex flex-col divide-y divide-[#E1E3E4]">
+						<div class="flex justify-between items-center py-3">
+							<span class="text-[#191C1D] text-sm">Hari Ini</span>
+							<span class="text-[#00401E] text-base font-bold">32</span>
+						</div>
+						<div class="flex justify-between items-center py-3">
+							<span class="text-[#191C1D] text-sm">Kemarin</span>
+							<span class="text-[#00401E] text-base font-bold">58</span>
+						</div>
+						<div class="flex justify-between items-center py-3">
+							<span class="text-[#191C1D] text-sm">Bulan Ini</span>
+							<span class="text-[#00401E] text-base font-bold">791</span>
+						</div>
+						<div class="flex justify-between items-center py-3">
+							<span class="text-[#191C1D] text-sm">Tahun Ini</span>
+							<span class="text-[#00401E] text-base font-bold">7.382</span>
+						</div>
+						<div class="flex justify-between items-center py-3">
+							<span class="text-[#191C1D] text-sm font-bold">Semua Waktu</span>
+							<span class="text-[#D4AF37] text-lg font-bold">138.573</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Arsip Dokumen -->
+				<div class="flex flex-col bg-white p-6 rounded-xl border border-[#BFC9BE] gap-4"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="flex items-center gap-2">
+						<span class="text-lg">🗂️</span>
+						<span class="text-[#00401E] text-lg font-bold">Arsip Dokumen</span>
+					</div>
+					<div class="flex flex-col gap-1">
+						<a href="#" class="flex justify-between items-center p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+							<span class="text-[#191C1D] text-sm">RPJMDes</span>
+							<span class="text-[#00401E]">›</span>
+						</a>
+						<a href="#" class="flex justify-between items-center p-3 rounded-lg hover:bg-[#F3F4F5] transition-colors">
+							<span class="text-[#191C1D] text-sm">APBDes Murni</span>
+							<span class="text-[#00401E]">›</span>
+						</a>
+						<a href="#" class="flex justify-between items-center p-3 rounded-lg bg-[#00401E0D] hover:bg-[#00401E1A] transition-colors">
+							<span class="text-[#00401E] text-sm font-bold">APBDes Perubahan</span>
+							<span class="text-[#00401E]">›</span>
+						</a>
+					</div>
+				</div>
+
+				<!-- CTA Suara Warga -->
+				<div class="flex flex-col items-center text-center bg-[#00401E] p-8 rounded-xl gap-3"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<span class="text-3xl">📣</span>
+					<h3 class="text-white text-lg font-bold">Suara Warga</h3>
+					<p class="text-white/80 text-sm">
+						Punya aspirasi atau pengaduan terkait pembangunan desa? Sampaikan kepada kami.
+					</p>
+					<a href="../pengaduan.html"
+						class="inline-block bg-[#FED65B] text-[#745C00] text-sm font-bold py-3 px-8 rounded-lg hover:bg-yellow-300 transition-colors">
+						Kirim Pengaduan
+					</a>
+				</div>
+
+				<!-- Peta Lokasi -->
+				<div class="flex flex-col bg-white p-4 rounded-xl border border-[#BFC9BE] gap-3"
+					style="box-shadow: 0px 2px 12px #00000008">
+					<div class="w-full h-40 bg-[#E1E3E4] rounded-lg flex items-center justify-center text-[#404941] text-sm">
+						🗺️ Peta Lokasi Kantor Desa
+					</div>
+					<p class="text-[#404941] text-[13px] text-center">
+						RT 01 RW 01, Desa Banjarsari, Gombong
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== FOOTER ===== -->
+		<footer class="flex flex-col bg-[#00401E] mt-auto">
+			<div class="flex flex-wrap gap-10 px-6 md:px-16 py-12">
+
+				<!-- Kolom 1: Identitas -->
+				<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+					<span class="text-white text-lg font-bold">Desa Banjarsari</span>
+					<p class="text-[#90D6A0] text-sm leading-relaxed max-w-[340px]">
+						Pemerintah Desa Banjarsari berkomitmen dalam penyelenggaraan pelayanan publik
+						yang transparan, akuntabel, dan berbasis teknologi untuk mewujudkan masyarakat
+						yang sejahtera.
+					</p>
+				</div>
+
+				<!-- Kolom 2: Tautan Cepat -->
+				<div class="flex-1 min-w-[200px] flex flex-col gap-4">
+					<span class="text-[#D4AF37] text-base font-semibold">TAUTAN CEPAT</span>
+					<div class="flex flex-col gap-2">
+						<a href="transparansi anggaran.html" class="text-[#90D6A0] text-sm hover:text-white">Transparansi Anggaran</a>
+						<a href="../peta-desa.html" class="text-[#90D6A0] text-sm hover:text-white">Peta Desa</a>
+						<a href="../layanan hukum/produk hukum.html" class="text-[#90D6A0] text-sm hover:text-white">Regulasi</a>
+						<a href="../pengaduan.html" class="text-[#90D6A0] text-sm hover:text-white">Pengaduan Masyarakat</a>
+						<a href="../sitemap.html" class="text-[#90D6A0] text-sm hover:text-white">Sitemap</a>
+						<a href="../kebijakan-privasi.html" class="text-[#90D6A0] text-sm hover:text-white">Kebijakan Privasi</a>
+					</div>
+				</div>
+
+				<!-- Kolom 3: Hubungi Kami -->
+				<div class="flex-1 min-w-[240px] flex flex-col gap-4">
+					<span class="text-[#D4AF37] text-base font-semibold">HUBUNGI KAMI</span>
+					<div class="flex flex-col gap-3">
+						<div class="flex items-start gap-3">
+							<span class="text-[#90D6A0] shrink-0">📍</span>
+							<span class="text-[#90D6A0] text-sm">
+								Jalan Balai Desa Banjarsari RT 01 RW 01,<br/>Gombong, Kebumen 54451
+							</span>
+						</div>
+						<div class="flex items-center gap-3">
+							<span class="text-[#90D6A0] shrink-0">✉️</span>
+							<span class="text-[#90D6A0] text-sm">banjarsari.kecgombong@gmail.com</span>
+						</div>
+						<div class="flex items-center gap-3">
+							<span class="text-[#90D6A0] shrink-0">📞</span>
+							<span class="text-[#90D6A0] text-sm">(0287) 123 456</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="flex flex-col items-center py-6 border-t border-white/10">
+				<span class="text-[#90D6A0] text-sm">© 2024 Pemerintah Desa Banjarsari. Seluruh Hak Cipta Dilindungi.</span>
+			</div>
+		</footer>
+
+	</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>

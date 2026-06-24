@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PENGADAANBARANGJASA</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		body {
+			font-family: system-ui;
+		}
+/* ===== NAVBAR ===== */
+
+.navbar{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.menu{
+    text-decoration:none;
+    color:#00401E;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    background:none;
+    border:none;
+    color:#00401E;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    background:white;
+    min-width:250px;
+    z-index:999;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px;
+    color:#00401E;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#f1f1f1;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+	
+/* ===== TICKER ===== */
+		.ticker-wrap { overflow: hidden; white-space: nowrap; }
+		.ticker-text { display: inline-block; animation: ticker 30s linear infinite; }
+		@keyframes ticker {
+			0%   { transform: translateX(100vw); }
+			100% { transform: translateX(-100%); }
+		}
+	
+
+  /* ─── NAVBAR (STANDARDIZED) ─────────────────────── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; padding: 0 24px;
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  .navbar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-img { width: 46px; height: 48px; object-fit: fill; flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text span:first-child { font-size: 15px; font-weight: 600; color: #00401e; line-height: 1.3; }
+  .logo-text span:last-child  { font-size: 10px; color: #191c1d; opacity: 0.55; letter-spacing: -0.3px; }
+
+  .navbar-nav { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+
+  .nav-item > a {
+    display: flex; align-items: center; height: 64px; padding: 0 14px;
+    font-size: 15px; color: #404941; transition: color .15s; white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-item > a:hover { color: #00401e; }
+  .nav-item.active > a { color: #00401e; font-weight: 700; }
+
+  .nav-item { position: relative; }
+  .nav-item.has-dropdown > button {
+    all: unset; box-sizing: border-box;
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 14px;
+    font-size: 15px; font-weight: 500; color: #404941;
+    background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .nav-item.has-dropdown > button:hover,
+  .nav-item.has-dropdown.open > button {
+    background: #00401e; color: #fff; border-color: #00401e;
+  }
+  .nav-item.has-dropdown > button svg { opacity: .5; transition: opacity .15s, transform .2s; }
+  .nav-item.has-dropdown.open > button svg { opacity: 1; transform: rotate(180deg); }
+  .nav-item.active > button { background: #00401e; color: #fff; border-color: #00401e; }
+  .nav-item.active > button svg { opacity: 1; }
+
+  .dropdown-panel {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0;
+    min-width: 220px; background: #fff;
+    border: 1px solid rgba(0,0,0,0.08); border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding: 8px 0; z-index: 200;
+  }
+  .nav-item.open .dropdown-panel { display: block; }
+  .dropdown-panel a {
+    display: block; padding: 10px 18px;
+    font-size: 14px; color: #404941; text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .dropdown-panel a:hover { background: #f0f7f3; color: #00401e; }
+  .dropdown-panel a.active-link { color: #00401e; font-weight: 600; background: #f0f7f3; }
+
+  .chev { width: 12px; height: 12px; }
+
+  @media (max-width: 900px) {
+    .navbar-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+		<div class="flex flex-col bg-white">
+		<div class="self-stretch bg-white">
+			<!-- ═══ NAVBAR (STANDARDIZED) ═══════════════════════════════ -->
+<nav class="navbar">
+  <a href="../beranda.html" class="navbar-logo">
+    <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2d98566a-da41-4194-b451-1303bbfa58ee" alt="Logo Desa Banjarsari" class="logo-img">
+    <div class="logo-text">
+      <span>Desa Banjarsari</span>
+      <span>KABUPATEN KEBUMEN</span>
+    </div>
+  </a>
+
+  <ul class="navbar-nav" id="main-nav">
+
+    <li class="nav-item">
+      <a href="../beranda.html">BERANDA</a>
+    </li>
+
+    <!-- PROFIL -->
+    <li class="nav-item has-dropdown" id="nav-profil">
+      <button onclick="toggleDropdown('nav-profil')">
+        PROFIL
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../profil/profil umum.html">Profil Umum</a>
+        <a href="../profil/profil pemerintahan.html">Profil Pemerintahan</a>
+        <a href="../profil/profil kelembagaan.html">Profil Kelembagaan</a>
+        <a href="../profil/topsis.html">TopSIS</a>
+      </div>
+    </li>
+
+    <!-- TRANSPARANSI -->
+    <li class="nav-item has-dropdown" id="nav-trans">
+      <button onclick="toggleDropdown('nav-trans')">
+        TRANSPARANSI
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../transparansi/transparansi anggaran.html">Transparansi Anggaran</a>
+        <a href="../transparansi/laporan kinerja.html">Laporan Kinerja</a>
+        <a href="../transparansi/rencana anggaran.html">Rencana Anggaran</a>
+      </div>
+    </li>
+
+    <!-- LAYANAN & HUKUM -->
+    <li class="nav-item has-dropdown active" id="nav-layanan">
+      <button onclick="toggleDropdown('nav-layanan')">
+        LAYANAN &amp; HUKUM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../layanan hukum/produk hukum.html">Produk Hukum</a>
+        <a href="../layanan hukum/pengadaan barang jasa.html" class="active-link">Pengadaan Barang &amp; Jasa</a>
+      </div>
+    </li>
+
+    <!-- PROGRAM -->
+    <li class="nav-item has-dropdown" id="nav-program">
+      <button onclick="toggleDropdown('nav-program')">
+        PROGRAM
+        <svg class="chev" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown-panel">
+        <a href="../program/bidang pemerintahan.html">Bidang Pemerintahan</a>
+        <a href="../program/bidang pembangunan.html">Bidang Pembangunan</a>
+        <a href="../program/bidang pembinaan.html">Bidang Pembinaan</a>
+        <a href="../program/bidang pemberdayaan.html">Bidang Pemberdayaan</a>
+        <a href="../program/bidang penaggulangan.html">Bidang Penanggulangan</a>
+      </div>
+    </li>
+
+    <li class="nav-item">
+      <a href="../kontak.html">KONTAK</a>
+    </li>
+
+
+  </ul>
+</nav>
+
+	<!-- ===== TICKER ===== -->
+	<div class="bg-[#0F592F] py-3 ticker-wrap">
+		<span class="ticker-text text-white text-sm font-semibold tracking-wide px-4">
+			Informasi Tender, Lelang, dan Pengadaan Barang/Jasa Pemerintah &nbsp;•&nbsp;
+			 Proses Seleksi yang Adil, Terbuka, Bersaing, dan Akuntabel &nbsp;•&nbsp;
+			Mendukung Pelaku Usaha Lokal dalam Rantai Pasok Pemerintahan &nbsp;•&nbsp;
+			Pengawasan Ketat demi Hasil Pengadaan yang Berkualitas dan Efisien. &nbsp;•&nbsp;
+		</span>
+	</div>
+
+<div class="flex flex-col items-start self-stretch relative pb-[146px] mb-12">
+				<div class="flex flex-col items-start self-stretch bg-[#00401ECC] py-[123px] pl-16 pr-10">
+					<div class="flex flex-col items-start pt-1">
+						<div class="flex flex-col items-start bg-[#D4AF37] py-[3px] px-3 mb-3.5 mr-[474px] rounded-[9999px]">
+							<span class="text-[#00210D] text-xs font-bold" >
+								PORTAL PENGADAAN DESA
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-5 mb-[15px]">
+							<span class="text-white text-[32px] font-bold" >
+								Pengadaan Barang Jasa Desa Banjarsari
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-[62px]">
+							<span class="text-white text-lg w-[610px]" >
+								Mewujudkan tata kelola keuangan desa yang transparan, akuntabel, dan<br/>profesional melalui sistem pengadaan barang dan jasa yang terintegrasi.
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="flex flex-col items-start bg-[#FFFFFFF0] absolute bottom-0 left-16 pt-[25px] px-[25px] rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 1px 2px #0000000D">
+					<img
+						src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/sxzeq629_expires_30_days.png" 
+						class="w-12 h-12 mb-2 rounded-xl object-fill"
+					/>
+					<div class="flex flex-col items-start pt-2 pr-[47px] mb-2">
+						<span class="text-[#00401E] text-lg font-bold" >
+							Regulasi Pengadaan
+						</span>
+					</div>
+					<span class="text-[#404941] text-sm w-[215px] mb-[45px]" >
+						Panduan tata cara dan peraturan<br/>perundangan terbaru.
+					</span>
+				</div>
+				<div class="flex flex-col items-start bg-[#FFFFFFF0] absolute bottom-0 left-[358px] py-6 px-[25px] gap-2 rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 1px 2px #0000000D">
+					<img
+						src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/hdnrcztr_expires_30_days.png" 
+						class="w-12 h-12 rounded-xl object-fill"
+					/>
+					<div class="flex flex-col items-start pt-2 pr-9">
+						<span class="text-[#00401E] text-lg font-bold" >
+							Pendaftaran Rekanan
+						</span>
+					</div>
+					<div class="flex flex-col items-start pr-[34px]">
+						<span class="text-[#404941] text-sm w-[186px]" >
+							Daftarkan usaha Anda untuk<br/>berpartisipasi dalam<br/>pembangunan desa.
+						</span>
+					</div>
+				</div>
+				<button class="flex flex-col items-start bg-[#FFFFFF00] text-left absolute bottom-0 right-16 py-[73px] px-11 rounded-xl border-0" style="box-shadow: 0px 2px 4px #0000001A"
+					onclick="alert('Pressed!')"}>
+					<div class="flex items-center">
+						<div class="flex flex-col shrink-0 items-center mr-[77px]">
+							<div class="flex flex-col items-center">
+								<span class="text-white text-[32px] font-bold" >
+									12
+								</span>
+								<span class="text-white text-base" >
+									Tender Aktif
+								</span>
+							</div>
+						</div>
+						<div class="flex flex-col shrink-0 items-center mr-[77px]">
+							<div class="flex flex-col items-center">
+								<span class="text-white text-[32px] font-bold" >
+									45
+								</span>
+								<span class="text-white text-base" >
+									Selesai 2024
+								</span>
+							</div>
+						</div>
+						<div class="flex flex-col shrink-0 items-center">
+							<div class="flex flex-col items-center">
+								<span class="text-white text-[32px] font-bold" >
+									Rp 2.4M
+								</span>
+								<span class="text-white text-base" >
+									Total Anggaran
+								</span>
+							</div>
+						</div>
+					</div>
+				</button>
+			</div>
+			<div class="flex items-start self-stretch mb-12 mx-16 gap-8">
+				<div class="flex flex-1 flex-col gap-[23px]">
+					<div class="flex justify-between items-center self-stretch">
+						<div class="flex shrink-0 items-center gap-2">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/oyjpdnld_expires_30_days.png" 
+								class="w-[19px] h-[21px] object-fill"
+							/>
+							<span class="text-[#00401E] text-2xl font-bold" >
+								Tender Sedang Berjalan
+							</span>
+						</div>
+						<div class="flex shrink-0 items-center gap-[7px]">
+							<span class="text-[#00401E] text-base" >
+								Lihat Semua
+							</span>
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/gdhtw88e_expires_30_days.png" 
+								class="w-[9px] h-[9px] object-fill"
+							/>
+						</div>
+					</div>
+					<div class="flex items-center self-stretch gap-6">
+						<div class="flex flex-1 flex-col bg-white py-6 px-[25px] rounded-xl border border-solid border-[#BFC9BE]">
+							<div class="flex items-center self-stretch mb-2">
+								<div class="flex flex-1 flex-col items-start bg-[#28A7451A] py-[3px] pl-2 rounded">
+									<span class="text-[#28A745] text-[10px] font-bold" >
+										METODE: PENUNJUKAN<br/>LANGSUNG
+									</span>
+								</div>
+								<div class="flex flex-col shrink-0 items-start pr-[22px]">
+									<span class="text-[#404941] text-[13px] w-[86px]" >
+										ID: #BJ-2024-<br/>001
+									</span>
+								</div>
+							</div>
+							<div class="flex flex-col items-start self-stretch pt-[7px] mb-[7px]">
+								<span class="text-[#191C1D] text-lg font-bold" >
+									Pembangunan Drainase Dusun I
+								</span>
+							</div>
+							<div class="flex flex-col self-stretch pb-4 mb-2 gap-[7px]">
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/qn0l8nsf_expires_30_days.png" 
+										class="w-[9px] h-[11px] object-fill"
+									/>
+									<span class="text-[#404941] text-sm" >
+										Dusun I, Banjarsari
+									</span>
+								</div>
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/5h2ihh9s_expires_30_days.png" 
+										class="w-3 h-[9px] object-fill"
+									/>
+									<span class="text-[#404941] text-sm" >
+										Pagu: Rp 150.000.000
+									</span>
+								</div>
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/sfhcup9x_expires_30_days.png" 
+										class="w-2.5 h-[11px] object-fill"
+									/>
+									<span class="text-[#BA1A1A] text-sm" >
+										Berakhir: 25 Okt 2024
+									</span>
+								</div>
+							</div>
+							<button class="flex flex-col items-center self-stretch bg-transparent text-left py-[9px] rounded-lg border-2 border-solid border-[#00401E]"
+								onclick="alert('Pressed!')"}>
+								<span class="text-[#00401E] text-base" >
+									Detail Pengadaan
+								</span>
+							</button>
+						</div>
+						<div class="flex flex-1 flex-col bg-white pt-6 px-[25px] rounded-xl border border-solid border-[#BFC9BE]">
+							<div class="flex justify-between items-center self-stretch mb-2">
+								<div class="flex flex-col shrink-0 items-start bg-[#00401E1A] py-[3px] px-2 rounded">
+									<span class="text-[#00401E] text-[10px] font-bold" >
+										METODE: LELANG UMUM
+									</span>
+								</div>
+								<span class="text-[#404941] text-[13px]" >
+									ID: #BJ-2024-002
+								</span>
+							</div>
+							<div class="flex flex-col items-start self-stretch pt-[7px] mb-[7px]">
+								<span class="text-[#191C1D] text-lg font-bold" >
+									Pembangunan Drainase Dusun II
+								</span>
+							</div>
+							<div class="flex flex-col self-stretch pb-4 mb-2 gap-[7px]">
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/xi3dc1a9_expires_30_days.png" 
+										class="w-[9px] h-[11px] object-fill"
+									/>
+									<span class="text-[#404941] text-sm" >
+										Dusun II, Banjarsari
+									</span>
+								</div>
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/vsa1inep_expires_30_days.png" 
+										class="w-3 h-[9px] object-fill"
+									/>
+									<span class="text-[#404941] text-sm" >
+										Pagu: Rp 210.000.000
+									</span>
+								</div>
+								<div class="flex items-center self-stretch gap-2">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/h052owao_expires_30_days.png" 
+										class="w-2.5 h-[11px] object-fill"
+									/>
+									<span class="text-[#BA1A1A] text-sm" >
+										Berakhir: 28 Okt 2024
+									</span>
+								</div>
+							</div>
+							<button class="flex flex-col items-center self-stretch bg-transparent text-left py-[9px] mb-10 rounded-lg border-2 border-solid border-[#00401E]"
+								onclick="alert('Pressed!')"}>
+								<span class="text-[#00401E] text-base" >
+									Detail Pengadaan
+								</span>
+							</button>
+						</div>
+					</div>
+					<div class="flex flex-col self-stretch gap-6">
+						<div class="flex items-center self-stretch gap-2">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/vwj84zj6_expires_30_days.png" 
+								class="w-5 h-4 object-fill"
+							/>
+							<span class="text-[#00401E] text-2xl font-bold" >
+								Proyek Terlaksana (Selesai)
+							</span>
+						</div>
+						<div class="self-stretch bg-white pt-[1px] px-[1px] rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 1px 2px #0000000D">
+							<div class="flex items-center self-stretch bg-[#E7E8E9] pb-[1px] mb-3.5">
+								<div class="flex flex-1 flex-col items-start py-[15px] pl-6">
+									<span class="text-[#191C1D] text-base font-bold" >
+										Nama Proyek
+									</span>
+								</div>
+								<div class="flex flex-col shrink-0 items-start py-[15px] pl-6 pr-[66px] mr-[1px]">
+									<span class="text-[#191C1D] text-base font-bold" >
+										Anggaran
+									</span>
+								</div>
+								<div class="flex flex-col shrink-0 items-start py-[15px] pl-6 pr-[61px]">
+									<span class="text-[#191C1D] text-base font-bold" >
+										Status
+									</span>
+								</div>
+								<div class="flex flex-col shrink-0 items-start py-[15px] pl-6 pr-[61px]">
+									<span class="text-[#191C1D] text-base font-bold" >
+										Tanggal
+									</span>
+								</div>
+							</div>
+							<div class="flex justify-between items-center self-stretch mb-[31px] ml-6 mr-[69px]">
+								<span class="text-[#191C1D] text-base w-[239px]" >
+									Rehabilitasi Jalan Desa - Sektor<br/>Utara
+								</span>
+								<span class="text-[#404941] text-base w-24" >
+									Rp<br/>340.500.000
+								</span>
+								<button class="flex flex-col shrink-0 items-center bg-[#28A7451A] text-left py-0.5 gap-[7px] rounded border-0"
+									onclick="alert('Pressed!')"}>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										100%
+									</span>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										SELESAI
+									</span>
+								</button>
+								<span class="text-[#404941] text-base w-[54px]" >
+									12 Sept<br/>2024
+								</span>
+							</div>
+							<div class="flex items-center self-stretch mb-4 ml-6 mr-[63px]">
+								<span class="text-[#191C1D] text-base w-[230px]" >
+									Pengadaan Lampu Jalan (PJU)<br/>Tahap I
+								</span>
+								<div class="flex-1 self-stretch">
+								</div>
+								<span class="text-[#404941] text-base mr-14" >
+									Rp 85.000.000
+								</span>
+								<button class="flex flex-col shrink-0 items-center bg-[#28A7451A] text-left py-0.5 gap-[7px] rounded border-0"
+									onclick="alert('Pressed!')"}>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										100%
+									</span>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										SELESAI
+									</span>
+								</button>
+								<div class="flex-1 self-stretch">
+								</div>
+								<span class="text-[#404941] text-base" >
+									28 Agus<br/>2024
+								</span>
+							</div>
+							<div class="flex items-center self-stretch">
+								<div class="flex flex-1 flex-col items-start py-[27px] pl-6">
+									<span class="text-[#191C1D] text-base" >
+										Renovasi Gedung Balai Desa
+									</span>
+								</div>
+								<div class="flex flex-col shrink-0 items-start py-[15px] pl-6 pr-[49px] mr-[1px]">
+									<span class="text-[#404941] text-base w-[92px]" >
+										Rp<br/>120.000.000
+									</span>
+								</div>
+								<button class="flex flex-col shrink-0 items-center bg-[#28A7451A] text-left py-0.5 my-[17px] ml-6 mr-[58px] gap-[7px] rounded border-0"
+									onclick="alert('Pressed!')"}>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										100%
+									</span>
+									<span class="text-[#28A745] text-[11px] font-bold" >
+										SELESAI
+									</span>
+								</button>
+								<div class="flex flex-col shrink-0 items-start py-[27px] px-6">
+									<span class="text-[#404941] text-base" >
+										15 Juli 2024
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flex flex-col shrink-0 items-center pb-[41px] gap-6">
+					<div class="flex flex-col items-start bg-[#EDEEEF] py-6 px-[25px] gap-[15px] rounded-xl border border-solid border-[#BFC9BE]">
+						<div class="flex items-center">
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/ksw44ss8_expires_30_days.png" 
+								class="w-[21px] h-4 mr-2 object-fill"
+							/>
+							<span class="text-[#00401E] text-lg font-bold mr-[119px]" >
+								Unduhan Dokumen
+							</span>
+						</div>
+						<div class="flex flex-col items-center gap-3">
+							<div class="flex items-center bg-white py-3 px-[13px] rounded-lg border border-solid border-[#00000000]">
+								<div class="flex shrink-0 items-center mr-20 gap-[11px]">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/lp3m2wn2_expires_30_days.png" 
+										class="w-5 h-5 object-fill"
+									/>
+									<span class="text-[#191C1D] text-sm" >
+										Pakta Integritas Rekanan
+									</span>
+								</div>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/3alke5dl_expires_30_days.png" 
+									class="w-[9px] h-[9px] rounded-lg object-fill"
+								/>
+							</div>
+							<div class="flex items-center bg-white py-3 px-[13px] gap-[25px] rounded-lg border border-solid border-[#00000000]">
+								<div class="flex shrink-0 items-center gap-[11px]">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/7wlsi3cu_expires_30_days.png" 
+										class="w-4 h-5 object-fill"
+									/>
+									<span class="text-[#191C1D] text-sm" >
+										Panduan Pengadaan Barang/Jasa
+									</span>
+								</div>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/ozovcvqr_expires_30_days.png" 
+									class="w-[9px] h-[9px] rounded-lg object-fill"
+								/>
+							</div>
+							<div class="flex items-center bg-white py-3 px-[13px] rounded-lg border border-solid border-[#00000000]">
+								<div class="flex shrink-0 items-center mr-[66px] gap-[11px]">
+									<img
+										src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/om0fikdz_expires_30_days.png" 
+										class="w-[18px] h-[18px] object-fill"
+									/>
+									<span class="text-[#191C1D] text-sm" >
+										Template RAB Proyek Desa
+									</span>
+								</div>
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/et9ndplp_expires_30_days.png" 
+									class="w-[9px] h-[9px] rounded-lg object-fill"
+								/>
+							</div>
+						</div>
+					</div>
+					<div class="flex flex-col items-start bg-[#0F592F] py-[23px] px-6 rounded-xl">
+						<div class="flex flex-col items-start pr-[163px] mb-[7px]">
+							<span class="text-white text-lg font-bold" >
+								Informasi Penting
+							</span>
+						</div>
+						<div class="flex flex-col items-start pr-4 mb-2">
+							<span class="text-white text-sm w-[297px]" >
+								Mulai 1 Januari 2025, seluruh pendaftaran<br/>rekanan wajib menggunakan sistem verifikasi<br/>digital terbaru.
+							</span>
+						</div>
+						<div class="flex items-start pt-[11px] mr-[170px] gap-2.5">
+							<span class="text-[#D4AF37] text-xs font-bold" >
+								Baca Selengkapnya
+							</span>
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/kiey8eje_expires_30_days.png" 
+								class="w-2.5 h-2.5 object-fill"
+							/>
+						</div>
+					</div>
+					<div class="flex flex-col items-start bg-white py-6 px-[25px] rounded-xl border border-solid border-[#BFC9BE]" style="box-shadow: 0px 1px 2px #0000000D">
+						<div class="flex flex-col items-start px-[87px] mb-[7px]">
+							<span class="text-[#00401E] text-lg font-bold" >
+								Butuh Bantuan?
+							</span>
+						</div>
+						<div class="flex flex-col items-start pb-2 px-[18px] mb-2">
+							<span class="text-[#404941] text-sm text-center w-[274px]" >
+								Hubungi tim administrasi pengadaan kami<br/>untuk pertanyaan teknis.
+							</span>
+						</div>
+						<button class="flex items-center bg-[#00401E] text-left py-[7px] px-[82px] gap-2 rounded-lg border-0"
+							onclick="alert('Pressed!')"}>
+							<img
+								src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/mvp10dtq_expires_30_days.png" 
+								class="w-[11px] h-2.5 rounded-lg object-fill"
+							/>
+							<span class="text-white text-base" >
+								Hubungi Support
+							</span>
+						</button>
+					</div>
+				</div>
+			</div>
+			<div class="flex flex-col self-stretch bg-[#00401E] pt-[1px] gap-[1px]">
+				<div class="flex items-center self-stretch py-[47px] px-6 mx-10 gap-6">
+					<div class="flex flex-1 flex-col items-start pb-[46px] pr-12 gap-[15px]">
+						<span class="text-[#90D6A0] text-lg font-bold" >
+							Desa Banjarsari
+						</span>
+						<div class="flex flex-col items-start self-stretch">
+							<span class="text-[#90D6A0] text-base w-[303px]" >
+								Portal resmi informasi pemerintahan dan<br/>layanan masyarakat Desa Banjarsari,<br/>Kabupaten Kebumen.
+							</span>
+						</div>
+					</div>
+					<div class="flex flex-1 flex-col gap-[15px]">
+						<div class="flex flex-col items-start self-stretch">
+							<span class="text-[#D4AF37] text-base" >
+								Tautan Cepat
+							</span>
+						</div>
+						<div class="flex flex-col self-stretch gap-[7px]">
+							<div class="flex flex-col items-start self-stretch">
+								<span class="text-[#90D6A0] text-base" >
+									Transparansi Anggaran
+								</span>
+							</div>
+							<div class="flex flex-col items-start self-stretch">
+								<span class="text-[#90D6A0] text-base" >
+									Peta Desa
+								</span>
+							</div>
+							<div class="flex flex-col items-start self-stretch">
+								<span class="text-[#90D6A0] text-base" >
+									Regulasi
+								</span>
+							</div>
+							<div class="flex flex-col items-start self-stretch">
+								<span class="text-[#90D6A0] text-base" >
+									Pengaduan Masyarakat
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="flex flex-1 flex-col pb-8 gap-[15px]">
+						<div class="flex flex-col items-start self-stretch">
+							<span class="text-[#D4AF37] text-base" >
+								Kontak Kantor
+							</span>
+						</div>
+						<div class="flex flex-col self-stretch gap-[7px]">
+							<div class="flex items-center self-stretch gap-2">
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/ubhmwis0_expires_30_days.png" 
+									class="w-[9px] h-[11px] object-fill"
+								/>
+								<span class="text-[#90D6A0] text-base" >
+									Jl. Raya Banjarsari No. 12, Kebumen
+								</span>
+							</div>
+							<div class="flex items-center self-stretch gap-2">
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/0huwi7g4_expires_30_days.png" 
+									class="w-2.5 h-2.5 object-fill"
+								/>
+								<span class="text-[#90D6A0] text-base" >
+									(0287) 123-456-78
+								</span>
+							</div>
+							<div class="flex items-center self-stretch gap-2">
+								<img
+									src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/Zlno8h3cnA/1c7koedj_expires_30_days.png"
+									class="w-[11px] h-[9px] object-fill"
+								/>
+								<span class="text-[#90D6A0] text-base" >
+									info@banjarsari-kebumen.desa.id
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flex justify-between items-center self-stretch py-[23px] px-16">
+					<span class="text-[#90D6A0] text-base" >
+						© 2024 Pemerintah Desa Banjarsari. Seluruh Hak Cipta Dilindungi.
+					</span>
+					<div class="flex shrink-0 items-center gap-6">
+						<span class="text-[#90D6A0] text-base" >
+							Sitemap
+						</span>
+						<span class="text-[#90D6A0] text-base" >
+							Kebijakan Privasi
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<script>
+  function toggleDropdown(id) {
+    const all = document.querySelectorAll('.nav-item.has-dropdown');
+    all.forEach(item => { if (item.id !== id) item.classList.remove('open'); });
+    document.getElementById(id).classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.nav-item.has-dropdown')) {
+      document.querySelectorAll('.nav-item.has-dropdown').forEach(el => el.classList.remove('open'));
+    }
+  });
+</script>
+</body>
+</html>
